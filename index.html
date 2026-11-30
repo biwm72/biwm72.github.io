@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biwm</title>
+<meta name="description" content="Hi, I'm Biwm. I like Minecraft, and that's about it.">
+<link rel="icon" href="assets/pfp.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #ececf1;
+    --muted: #a3a3b3;
+    --accent: #cfd3ff;
+    --card: rgba(18, 18, 24, 0.55);
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Quicksand", system-ui, sans-serif;
+    color: var(--text);
+    background: #000;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* background */
+  .bg {
+    position: fixed; inset: 0;
+    background: #000 url("assets/bg.gif") center / cover no-repeat;
+    z-index: -2;
+  }
+  .bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.7) 100%);
+  }
+
+  /* click to enter */
+  #enter {
+    position: fixed; inset: 0; z-index: 10;
+    display: grid; place-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+  #enter span {
+    font-size: 1rem; letter-spacing: 0.3em; text-transform: lowercase;
+    color: var(--muted);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  #enter.hidden { opacity: 0; visibility: hidden; }
+  @keyframes pulse { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+  /* layout */
+  main {
+    min-height: 100%;
+    display: grid; place-items: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 440px;
+    padding: 40px 28px 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    text-align: center;
+    opacity: 0; transform: translateY(14px) scale(0.98);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  body.entered .card { opacity: 1; transform: none; }
+
+  .pfp {
+    width: 112px; height: 112px;
+    border-radius: 24px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    display: block; margin: 0 auto;
+  }
+  h1 {
+    margin-top: 18px;
+    font-size: 2rem; font-weight: 700; letter-spacing: 0.01em;
+    text-shadow: 0 0 18px rgba(207, 211, 255, 0.35);
+  }
+  .bio {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.98rem; font-weight: 500; line-height: 1.55;
+  }
+
+  /* music player */
+  .player {
+    margin-top: 28px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: left;
+  }
+  .play {
+    flex: none;
+    width: 42px; height: 42px; border-radius: 12px;
+    border: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    display: grid; place-items: center;
+    transition: background 0.2s;
+  }
+  .play:hover { background: rgba(255, 255, 255, 0.15); }
+  .play svg { width: 18px; height: 18px; fill: currentColor; }
+  .info { flex: 1; min-width: 0; }
+  .title {
+    font-size: 0.92rem; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .time { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 30px; }
+  .time.end { text-align: right; }
+  .bar {
+    flex: 1; height: 4px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer; position: relative;
+  }
+  .bar .fill {
+    position: absolute; inset: 0 auto 0 0; width: 0%;
+    border-radius: 4px;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(207, 211, 255, 0.6);
+  }
+  .vol {
+    flex: none; background: none; border: none; cursor: pointer;
+    color: var(--muted); display: grid; place-items: center;
+    transition: color 0.2s;
+  }
+  .vol:hover { color: var(--text); }
+  .vol svg { width: 18px; height: 18px; fill: currentColor; }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 20px 20px; }
+    h1 { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div id="enter"><span>click to enter</span></div>
+
+  <main>
+    <div class="card">
+      <img class="pfp" src="assets/pfp.gif" alt="Biwm's profile picture">
+      <h1>Biwm</h1>
+      <p class="bio">Hi, I'm Biwm. I like Minecraft, and that's about it.</p>
+
+      <div class="player">
+        <button class="play" id="play" aria-label="Play or pause">
+          <svg viewBox="0 0 24 24"><path id="icon" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="info">
+          <div class="title">My Bloody Valentine</div>
+          <div class="row">
+            <span class="time" id="cur">0:00</span>
+            <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+            <span class="time end" id="dur">0:00</span>
+          </div>
+        </div>
+        <button class="vol" id="vol" aria-label="Mute or unmute">
+          <svg viewBox="0 0 24 24"><path id="volIcon" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <audio id="audio" src="assets/song.mp3" loop preload="auto"></audio>
+
+<script>
+  const audio = document.getElementById("audio");
+  const enter = document.getElementById("enter");
+  const playBtn = document.getElementById("play");
+  const icon = document.getElementById("icon");
+  const volBtn = document.getElementById("vol");
+  const volIcon = document.getElementById("volIcon");
+  const bar = document.getElementById("bar");
+  const fill = document.getElementById("fill");
+  const cur = document.getElementById("cur");
+  const dur = document.getElementById("dur");
+
+  const PLAY = "M8 5v14l11-7z";
+  const PAUSE = "M6 5h4v14H6zm8 0h4v14h-4z";
+  const VOL_ON = "M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z";
+  const VOL_OFF = "M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.45 2.45c.03-.2.05-.4.05-.65zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.1a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4 9.91 6.09 12 8.18V4z";
+
+  audio.volume = 0.5;
+
+  const fmt = s => {
+    if (!isFinite(s)) return "0:00";
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return m + ":" + String(sec).padStart(2, "0");
+  };
+
+  // browsers block sound until the visitor interacts, so the song starts on "click to enter"
+  enter.addEventListener("click", () => {
+    enter.classList.add("hidden");
+    document.body.classList.add("entered");
+    audio.play().catch(() => {});
+  });
+
+  playBtn.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+  audio.addEventListener("play", () => icon.setAttribute("d", PAUSE));
+  audio.addEventListener("pause", () => icon.setAttribute("d", PLAY));
+
+  volBtn.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    volIcon.setAttribute("d", audio.muted ? VOL_OFF : VOL_ON);
+  });
+
+  const showDur = () => dur.textContent = fmt(audio.duration);
+  audio.addEventListener("loadedmetadata", showDur);
+  audio.addEventListener("durationchange", showDur);
+  if (audio.readyState >= 1) showDur();
+  audio.addEventListener("timeupdate", () => {
+    cur.textContent = fmt(audio.currentTime);
+    if (dur.textContent === "0:00") showDur();
+    fill.style.width = (audio.currentTime / audio.duration * 100 || 0) + "%";
+  });
+
+  bar.addEventListener("click", e => {
+    const r = bar.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+  });
+</script>
+</body>
+</html>
