@@ -222,7 +222,7 @@
 </style>
 </head>
 <body>
-  <video class="bg" src="bg.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video class="bg" id="bgvid" src="bg.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
   <div class="vignette"></div>
   <canvas id="dust"></canvas>
 
@@ -313,6 +313,16 @@
   enter.addEventListener("click", () => { reveal(); start(); });
   ["pointerdown", "keydown", "touchstart"].forEach(ev =>
     window.addEventListener(ev, start, { once: false, passive: true }));
+
+  /* ---------- keep the background looping no matter what ---------- */
+  const bgv = $("bgvid");
+  bgv.muted = true; bgv.loop = true;
+  const kick = () => { const p = bgv.play(); if (p) p.catch(() => {}); };
+  bgv.addEventListener("ended", () => { bgv.currentTime = 0; kick(); });
+  bgv.addEventListener("pause", () => { if (!document.hidden) setTimeout(kick, 100); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  ["pointerdown", "touchstart"].forEach(ev => window.addEventListener(ev, kick, { passive: true }));
+  kick();
 
   /* ---------- typing bio ---------- */
   const bioText = "Hi, I'm Biwm. I like Minecraft, and that's about it.";
