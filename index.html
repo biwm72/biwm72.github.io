@@ -61,6 +61,23 @@
   #enter.hidden { opacity: 0; visibility: hidden; }
   @keyframes pulse { 0%,100% { opacity: 0.45; letter-spacing: 0.3em; } 50% { opacity: 1; letter-spacing: 0.36em; } }
 
+  /* ================= loading screen ================= */
+  #loader {
+    position: fixed; inset: 0; z-index: 70; background: #000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.done { opacity: 0; visibility: hidden; }
+  .ld-orb {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.12); border-top-color: #fff;
+    animation: spin 0.9s linear infinite;
+  }
+  .ld-name { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.25em; animation: pulse 2s ease-in-out infinite; }
+  .ld-bar { width: 220px; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .ld-bar i { display: block; height: 100%; width: 0%; background: #fff; box-shadow: 0 0 10px #fff; transition: width 0.25s ease; }
+  .ld-pct { font-family: var(--mono); font-size: 0.75rem; color: var(--faint); letter-spacing: 0.1em; min-height: 1em; }
+
   /* ================= glass ================= */
   .glass {
     background: var(--card); border: 1px solid var(--border);
@@ -341,6 +358,13 @@
   @keyframes nudge { 0%,86%,100% { transform: none; } 90% { transform: translateY(-3px) rotate(-1.5deg); } 95% { transform: translateY(-1px) rotate(1.5deg); } }
   .foot { margin-top: 34px; text-align: center; color: var(--muted); font-size: 0.8rem; line-height: 1.9; text-shadow: 0 1px 8px #000, 0 0 2px #000; }
 
+  /* ================= r34 ================= */
+  .rick { position: relative; border-radius: 22px; padding: 10px; }
+  .rick-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+  .rick-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .rick-cap { text-align: center; margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
+  .rick-cap b { color: #fff; }
+
   /* ================= mini player ================= */
   #mini {
     position: fixed; right: 18px; bottom: 18px; z-index: 40;
@@ -397,21 +421,29 @@
     </defs>
   </svg>
 
-  <video class="bg" id="bgvid" src="bg.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+  <video class="bg" id="bgvid" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
   <div class="vignette"></div>
   <canvas id="dust"></canvas>
   <div id="glow"></div>
 
+  <div id="loader">
+    <div class="ld-orb"></div>
+    <div class="ld-name">BIWM</div>
+    <div class="ld-bar"><i id="ldbar"></i></div>
+    <div class="ld-pct" id="ldpct">loading…</div>
+  </div>
+
   <div id="enter" class="hidden"><span>click to enter</span></div>
 
   <nav class="glass">
-    <a href="#home" class="brand"><img src="pfp.jpg" alt=""><span>Biwm</span></a>
+    <a href="#home" class="brand"><img data-src="pfp.jpg" alt=""><span>Biwm</span></a>
     <div class="navlinks">
       <span id="pill"></span>
       <a class="nl" href="#home" data-p="home">home</a>
       <a class="nl" href="#stuff" data-p="stuff">stuff</a>
       <a class="nl" href="#music" data-p="music">music</a>
       <a class="nl" href="#links" data-p="links">links</a>
+      <a class="nl" href="#r34" data-p="r34">r34</a>
     </div>
   </nav>
 
@@ -423,7 +455,7 @@
         <div class="card glass" id="card">
           <div class="pfp-wrap">
             <span class="ring"></span>
-            <img class="pfp" src="pfp.jpg" alt="Biwm's profile picture">
+            <img class="pfp" data-src="pfp.jpg" alt="Biwm's profile picture">
             <span class="status" title="online"></span>
           </div>
           <h1>Biwm</h1>
@@ -488,7 +520,7 @@
     <div class="inner"><div class="wrap">
       <div class="head anim"><span class="num">02</span><h2>music</h2><span class="line"></span></div>
       <div class="player glass shine anim" id="player">
-        <div class="cover-wrap"><img class="cover" id="pcover" src="cover.jpg" alt="Song cover"></div>
+        <div class="cover-wrap"><img class="cover" id="pcover" data-src="cover.jpg" alt="Song cover"></div>
         <div class="pinfo">
           <div class="label">now playing</div>
           <div class="ptitle" id="ptitle">My Bloody Valentine</div>
@@ -550,9 +582,18 @@
     </div></div>
   </main>
 
+  <!-- ================= R34 PAGE ================= -->
+  <main class="page" id="p-r34" data-p="r34">
+    <div class="inner"><div class="wrap">
+      <div class="head anim"><span class="num">04</span><h2>r34</h2><span class="line"></span></div>
+      <div class="rick glass anim"><div class="rick-frame" id="rick"></div></div>
+      <p class="rick-cap anim">lol get rickrolled <b>♡</b></p>
+    </div></div>
+  </main>
+
   <!-- floating mini player -->
   <div id="mini" class="glass">
-    <img src="cover.jpg" alt="Open music page" id="mcover" title="open music">
+    <img data-src="cover.jpg" alt="Open music page" id="mcover" title="open music">
     <div class="mtext"><div class="mt" id="mtitle">My Bloody Valentine</div><div class="ma" id="martist">SSJ Twiin</div></div>
     <div class="mbars"><i></i><i></i><i></i></div>
     <button class="icon-btn" id="miniPlay" aria-label="Play or pause">
@@ -563,7 +604,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <audio id="audio" src="song.mp3" preload="auto"></audio>
+  <audio id="audio" preload="auto"></audio>
 
 <script>
   const $ = id => document.getElementById(id);
@@ -584,7 +625,7 @@
   kick();
 
   /* ================= pages ================= */
-  const PAGES = ["home", "stuff", "music", "links"];
+  const PAGES = ["home", "stuff", "music", "links", "r34"];
   const pageEl = p => $("p-" + p);
   let current = null;
 
@@ -613,6 +654,29 @@
     document.title = name === "home" ? "Biwm" : "Biwm · " + name;
     updateMini();
     if (name === "stuff") countVisits();
+    rickroll(name === "r34");
+  }
+
+  /* ================= r34 (rickroll) =================
+     The video is only created when you open the page (so it autoplays right after the click),
+     and removed when you leave (so it stops). Site music pauses while it plays. */
+  const RICK_URL = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=0&modestbranding=1&rel=0&playsinline=1";
+  let rickOn = false, resumeMusic = false;
+  function rickroll(on) {
+    if (on === rickOn || (on && !document.body.classList.contains("entered"))) return;
+    rickOn = on;
+    const box = $("rick");
+    if (on) {
+      resumeMusic = !audio.paused; audio.pause();
+      const f = document.createElement("iframe");
+      f.src = RICK_URL; f.title = "never gonna give you up";
+      f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.appendChild(f);
+    } else {
+      setTimeout(() => { if (!rickOn) box.innerHTML = ""; }, 450);
+      if (resumeMusic) audio.play().catch(() => {});
+    }
   }
   const fromHash = () => (location.hash || "#home").slice(1).replace(/^\//, "");
   addEventListener("hashchange", () => showPage(fromHash()));
@@ -626,24 +690,65 @@
   });
 
   /* ================= autoplay / enter ================= */
-  let started = false;
+  let started = false, ready = false;
   function reveal() {
-    if (document.body.classList.contains("entered")) return;
+    if (!ready || document.body.classList.contains("entered")) return;
     enter.classList.add("hidden");
     document.body.classList.add("entered");
     requestAnimationFrame(movePill);
     setTimeout(movePill, 900);
     typeBio(); updateMini();
+    if (current === "r34") rickroll(true);
   }
   function start() {
-    if (started) return;
+    if (started || !ready || current === "r34") return;
     audio.play().then(() => { started = true; reveal(); }).catch(() => {});
   }
   audio.volume = 0.5;
-  audio.play().then(() => { started = true; reveal(); }).catch(() => enter.classList.remove("hidden"));
   enter.addEventListener("click", () => { reveal(); start(); });
   ["pointerdown", "keydown", "touchstart"].forEach(ev =>
-    addEventListener(ev, () => { start(); kick(); initViz(); }, { passive: true }));
+    addEventListener(ev, () => { if (!ready) return; start(); kick(); initViz(); }, { passive: true }));
+
+  /* ================= preload everything =================
+     Downloads the background, songs, covers and fonts before the site opens,
+     so nothing pops in or buffers later. Shows a loading bar while it works. */
+  const ASSETS = ["bg.mp4", "song.mp3", "obsessions.mp3", "flow.mp3", "pfp.jpg", "cover.jpg", "cover-obsessions.jpg", "cover-flow.jpg"];
+  const blobs = {};
+  const R = u => blobs[u] || u;   // use the downloaded copy if we have it
+  async function preload() {
+    const bar = $("ldbar"), pct = $("ldpct");
+    let loaded = 0, total = 0;
+    const show = () => {
+      const k = total ? Math.min(1, loaded / total) : 0;
+      bar.style.width = (k * 100).toFixed(1) + "%";
+      pct.textContent = total ? Math.floor(k * 100) + "%" : "loading…";
+    };
+    const jobs = ASSETS.map(async u => {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) return;
+        const size = +res.headers.get("content-length") || 0; total += size; show();
+        if (!res.body || !size) { const b = await res.blob(); blobs[u] = URL.createObjectURL(b); return; }
+        const reader = res.body.getReader(), parts = [];
+        for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); loaded += value.length; show(); }
+        blobs[u] = URL.createObjectURL(new Blob(parts, { type: res.headers.get("content-type") || "" }));
+      } catch (_) { /* opened as a local file or offline: fall back to normal loading */ }
+    });
+    const fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    const minTime = new Promise(r => setTimeout(r, 700));
+    const safety = new Promise(r => setTimeout(r, 25000)); // never get stuck on a slow connection
+    await Promise.race([Promise.all([...jobs, fonts, minTime]), safety]);
+    loaded = total; show();
+  }
+  function applyAssets() {
+    document.querySelectorAll("img[data-src]").forEach(img => img.src = R(img.dataset.src));
+    bgv.src = R("bg.mp4"); kick();
+    audio.src = R(tracks[ti].src);
+    tracks.forEach((t, i) => {
+      const probe = new Audio(); probe.preload = "metadata"; probe.src = R(t.src);
+      probe.addEventListener("loadedmetadata", () => qEl.children[i].querySelector(".qd").textContent = fmt(probe.duration));
+    });
+  }
 
   /* ================= typing bio ================= */
   const bioText = "Hi, I'm Biwm. I like Minecraft, and that's about it.";
@@ -770,20 +875,18 @@
     const b = document.createElement("button");
     b.className = "qitem"; b.dataset.i = i;
     b.innerHTML = `<span class="qnum">${i + 1}</span><span class="qbars"><i></i><i></i><i></i></span>
-      <img src="${t.cover}" alt=""><span class="qtext"><div class="qt"></div><div class="qa"></div></span><span class="qd">–:––</span>`;
+      <img data-src="${t.cover}" alt=""><span class="qtext"><div class="qt"></div><div class="qa"></div></span><span class="qd">–:––</span>`;
     b.querySelector(".qt").textContent = t.title;
     b.querySelector(".qa").textContent = t.artist;
     b.addEventListener("click", () => { started = true; if (i === ti) toggle(); else loadTrack(i, true); });
     qEl.appendChild(b);
-    const probe = new Audio(); probe.preload = "metadata"; probe.src = t.src;
-    probe.addEventListener("loadedmetadata", () => b.querySelector(".qd").textContent = fmt(probe.duration));
   });
   const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   function loadTrack(i, play) {
     ti = (i + tracks.length) % tracks.length;
     const t = tracks[ti];
-    audio.src = t.src; audio.load();
-    $("pcover").src = t.cover; $("mcover").src = t.cover;
+    audio.src = R(t.src); audio.load();
+    $("pcover").src = R(t.cover); $("mcover").src = R(t.cover);
     $("player").style.setProperty("--glowc", t.glow);
     $("ptitle").textContent = t.title; $("mtitle").textContent = t.title;
     $("partist").textContent = t.artist; $("martist").textContent = t.artist;
@@ -840,7 +943,7 @@
   });
 
   function updateMini() {
-    $("mini").classList.toggle("show", document.body.classList.contains("entered") && current !== "music");
+    $("mini").classList.toggle("show", document.body.classList.contains("entered") && current !== "music" && current !== "r34");
   }
 
   /* ================= visualizer + beat-reactive cover ================= */
@@ -971,6 +1074,15 @@
   addEventListener("resize", resize);
 
   showPage(fromHash());   // show whichever page the link points to (home by default)
+
+  preload().then(() => {
+    applyAssets();
+    ready = true;
+    $("loader").classList.add("done");
+    // try to start the music on its own; if the browser blocks it, show "click to enter"
+    if (current === "r34") { enter.classList.remove("hidden"); return; }
+    audio.play().then(() => { started = true; reveal(); }).catch(() => enter.classList.remove("hidden"));
+  });
 </script>
 </body>
 </html>
