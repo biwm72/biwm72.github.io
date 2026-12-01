@@ -65,7 +65,7 @@
   #loader {
     position: fixed; inset: 0; z-index: 70; background: #000;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
   }
   #loader.done { opacity: 0; visibility: hidden; }
   .ld-orb {
@@ -91,7 +91,7 @@
     transform: translate(-50%, -30px); opacity: 0;
     display: flex; align-items: center; gap: 4px;
     padding: 6px 8px 6px 6px; border-radius: 999px;
-    transition: opacity 0.8s var(--ease) 0.2s, transform 0.8s var(--spring) 0.2s;
+    transition: opacity 0.35s ease, transform 0.45s var(--spring);
   }
   body.entered nav { opacity: 1; transform: translate(-50%, 0); }
   .brand { display: flex; align-items: center; gap: 8px; padding-right: 10px; margin-right: 2px; border-right: 1px solid var(--border); }
@@ -122,7 +122,7 @@
   }
   body.entered .page.active {
     opacity: 1; visibility: visible; pointer-events: auto; transform: none;
-    transition: opacity 0.6s ease 0.12s, transform 0.7s var(--ease) 0.12s, visibility 0s;
+    transition: opacity 0.35s ease, transform 0.45s var(--ease), visibility 0s;
   }
   body.entered .page.leaving { visibility: visible; opacity: 0; transform: translateY(-26px) scale(0.985); transition: opacity 0.4s ease, transform 0.5s var(--ease), visibility 0s linear 0.5s; }
   .inner { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 96px 20px 100px; }
@@ -130,15 +130,15 @@
 
   /* staggered entrance for things on each page */
   .anim { opacity: 0; }
-  body.entered .page.active .anim { opacity: 1; animation: rise 0.8s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 75ms + 220ms); }
+  body.entered .page.active .anim { opacity: 1; animation: rise 0.35s var(--ease) backwards; }
   .page.leaving .anim { opacity: 1; }
-  @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(0.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
   .head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
   .head h2 { font-size: 1.6rem; font-weight: 700; }
   .head .num { font-family: var(--mono); font-size: 0.78rem; color: var(--faint); }
   .head .line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.25), transparent); transform-origin: left; }
-  body.entered .page.active .head .line { animation: grow 1.1s var(--ease) 0.4s both; }
+  body.entered .page.active .head .line { animation: grow 0.5s var(--ease) both; }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* ================= home ================= */
@@ -190,10 +190,6 @@
   .link:hover { color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-4px) scale(1.08); box-shadow: 0 8px 20px rgba(255,255,255,0.08); }
   .link:active { transform: scale(0.92); }
   .link svg { width: 18px; height: 18px; fill: currentColor; }
-  body.entered .page.active .links .link { animation: pop 0.6s var(--spring) backwards; }
-  .links .link:nth-child(1) { animation-delay: 0.9s !important; }
-  .links .link:nth-child(2) { animation-delay: 1.0s !important; }
-  .links .link:nth-child(3) { animation-delay: 1.1s !important; }
   @keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
 
   .explore { margin-top: 26px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
@@ -459,7 +455,7 @@
             <span class="status" title="online"></span>
           </div>
           <h1>Biwm</h1>
-          <p class="bio"><span id="bio"></span><span class="caret"></span></p>
+          <p class="bio"><span id="bio">Hi, I'm Biwm. I like Minecraft, and that's about it.</span></p>
           <div class="links">
             <a class="link" href="https://www.youtube.com/@Biwmz" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg><use href="#i-yt"/></svg></a>
             <a class="link" href="https://discord.com/users/1485776387695579286" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg><use href="#i-dc"/></svg></a>
@@ -753,14 +749,7 @@
   /* ================= typing bio ================= */
   const bioText = "Hi, I'm Biwm. I like Minecraft, and that's about it.";
   let typed = false;
-  function typeBio() {
-    if (typed) return; typed = true;
-    const el = $("bio"); let i = 0;
-    setTimeout(function tick() {
-      el.textContent = bioText.slice(0, ++i);
-      if (i < bioText.length) setTimeout(tick, ".,".includes(bioText[i - 1]) ? 260 : 38);
-    }, 900);
-  }
+  function typeBio() { typed = true; }   // bio now shows instantly
 
   /* ================= rolling digits ================= */
   function setDigits(el, str) {
@@ -797,13 +786,9 @@
   let counted = false;
   function countVisits() {   // counts up from 0 the first time you open the stuff page
     if (counted) return; counted = true;
-    const el = $("visits"), t0 = performance.now(), dur = Math.min(1400, 400 + visitCount * 60);
-    (function step(t) {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(visitCount * e);
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
+    $("visits").textContent = visitCount;
   }
+  countVisits();
 
   /* ================= reaction test ================= */
   (() => {
