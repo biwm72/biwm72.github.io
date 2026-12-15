@@ -18,7 +18,8 @@ function setTheme(theme, persist = false) {
   document.body.dataset.theme = seasonal ? "christmas" : "classic";
   themeButton.setAttribute("aria-pressed", String(seasonal));
   themeButton.querySelector(".theme-label").textContent = seasonal ? "Winter mode" : "Classic mode";
-  themeButton.querySelector(".theme-icon").textContent = seasonal ? "❄" : "✳";
+  themeButton.querySelector(".theme-icon").textContent = seasonal ? "❄" : "◐";
+  document.querySelector('meta[name="theme-color"]').content = seasonal ? "#111615" : "#101114";
   if (persist) ls.set("biwm_theme", document.body.dataset.theme);
 }
 const savedTheme = ls.get("biwm_theme");
@@ -131,11 +132,11 @@ function fromHash() {
 }
 addEventListener("hashchange", () => go(fromHash()));
 addEventListener("keydown", e => {
-  if (!entered() || e.target.closest("input,textarea,[role=slider]")) return;
+  if (!entered() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,textarea,[role=slider]")) return;
   const i = pages.indexOf(cur);
   if (e.key == "ArrowRight") location.hash = pages[(i + 1) % pages.length];
   else if (e.key == "ArrowLeft") location.hash = pages[(i + pages.length - 1) % pages.length];
-  else if (e.key == " " && !e.target.closest("button,a")) { e.preventDefault(); toggle(); }
+  else if (e.key == " " && cur !== "r34" && !e.target.closest("button,a")) { e.preventDefault(); toggle(); }
 });
 
 function reveal() {
@@ -143,65 +144,52 @@ function reveal() {
   enter.classList.add("off");
   document.body.classList.add("in");
   $("stage").inert = false;
+  document.querySelector(".tabs a.on")?.focus({preventScroll:true});
   updMini();
   setTimeout(typeBio, 400);
   if (cur == "r34") rick(true);
 }
 function start() {
   if (started || !ready || cur == "r34") return;
-  audio.play().then(() => { started = true; reveal(); }).catch(() => {});
+  audio.play().then(() => { started = true; if (cur === "r34") audio.pause(); }).catch(() => {});
 }
 audio.volume = .5;
-enter.addEventListener("click", () => { reveal(); start(); });
-["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, () => {
-  if (!ready) return;
-  start(); kick(); hookAnalyser();
-}, {passive: true}));
+enter.addEventListener("click", () => {
+  reveal(); start(); kick(); hookAnalyser();
+});
+// A user gesture can resume Web Audio, but must not restart paused music.
+["pointerdown", "keydown"].forEach(type => addEventListener(type, () => {
+  if (!entered()) return;
+  kick(); hookAnalyser();
+}, {passive:true}));
 
-// Preload the original local assets; fall back to direct URLs on failure.
-const files = ["bg.mp4", "song.mp3", "obsessions.mp3", "flow.mp3", "pfp.jpg", "cover.jpg", "cover-obsessions.jpg", "cover-flow.jpg"];
-const blobs = {};
-const R = f => blobs[f] || f;
-
+// Preload only artwork; stream the original audio and video directly.
 async function preload() {
-  let got = 0, total = 0;
-  const bar = $("ldfill"), pct = $("ldpct");
-  const show = () => {
-    const k = total ? Math.min(1, got / total) : 0;
-    bar.style.width = (k * 100).toFixed(1) + "%";
-    pct.textContent = "loading " + Math.floor(k * 100) + "%";
+  const images = [...new Set([...document.querySelectorAll("img[data-src]")].map(im => im.dataset.src))];
+  let loaded = 0;
+  const update = () => {
+    const percent = Math.min(100, Math.round(loaded / images.length * 100));
+    $("ldfill").style.width = percent + "%";
+    $("ldpct").textContent = "loading " + percent + "%";
   };
-  const one = async f => {
-    try {
-      const res = await fetch(f);
-      if (!res.ok) return;
-      const size = +res.headers.get("content-length") || 0;
-      total += size; show();
-      if (!res.body || !size) { blobs[f] = URL.createObjectURL(await res.blob()); return; }
-      const rd = res.body.getReader(), parts = [];
-      while (true) {
-        const {done, value} = await rd.read();
-        if (done) break;
-        parts.push(value); got += value.length; show();
-      }
-      blobs[f] = URL.createObjectURL(new Blob(parts, {type: res.headers.get("content-type") || ""}));
-    } catch (e) {}
-  };
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  const fonts = document.fonts ? document.fonts.ready.catch(() => {}) : null;
-  await Promise.race([Promise.all([...files.map(one), fonts, wait(600)]), wait(25000)]);
-  got = total; show();
+  const tasks = images.map(file => new Promise(resolve => {
+    const img = new Image();
+    img.onload = img.onerror = () => { loaded++; update(); resolve(); };
+    img.src = file;
+  }));
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  await Promise.all([wait(500), Promise.race([Promise.all(tasks), wait(4000)])]);
+  loaded = images.length; update();
 }
-
 function useAssets() {
-  document.querySelectorAll("img[data-src]").forEach(im => im.src = R(im.dataset.src));
-  vid.src = R("bg.mp4"); kick();
-  audio.src = R(tracks[ti].src);
+  document.querySelectorAll("img[data-src]").forEach(im => im.src = im.dataset.src);
+  vid.src = "bg.mp4"; kick();
+  audio.src = tracks[ti].src;
   tracks.forEach((t, i) => {
     const pr = new Audio();
     pr.preload = "metadata";
-    pr.addEventListener("loadedmetadata", () => { qEl.children[i].querySelector(".qd").textContent = fmt(pr.duration) });
-    pr.src = R(t.src);
+    pr.addEventListener("loadedmetadata", () => { qEl.children[i].querySelector(".qd").textContent = fmt(pr.duration) }, {once:true});
+    pr.src = t.src;
   });
 }
 
@@ -312,9 +300,9 @@ tracks.forEach((t, i) => {
 function load(i, play) {
   ti = (i + tracks.length) % tracks.length;
   const t = tracks[ti];
-  audio.src = R(t.src);
+  audio.src = t.src;
   audio.load();
-  for (const id of ["pcover", "hcover", "mcover"]) $(id).src = R(t.cover);
+  for (const id of ["pcover", "hcover", "mcover"]) $(id).src = t.cover;
   for (const id of ["ptitle", "htitle", "mtitle"]) $(id).textContent = t.title;
   for (const id of ["partist", "hartist", "martist"]) $(id).textContent = t.artist;
   $("fill").style.width = $("hfill").style.width = "0%";
@@ -352,6 +340,7 @@ function syncPlay() {
   ["playIcon", "hplayIcon", "miniIcon"].forEach(id => $(id).setAttribute("d", d));
   document.body.classList.toggle("paused", audio.paused);
   $("playingState").textContent = audio.paused ? "PAUSED" : "NOW PLAYING";
+  ["play", "hplay", "miniPlay"].forEach(id => $(id).setAttribute("aria-label", audio.paused ? "Play" : "Pause"));
 }
 audio.addEventListener("play", syncPlay);
 audio.addEventListener("pause", syncPlay);
@@ -389,7 +378,9 @@ $("bar").addEventListener("keydown", e => {
 });
 
 function updMini() {
-  $("mini").classList.toggle("show", entered() && (cur == "stuff" || cur == "links"));
+  const visible = entered() && (cur === "stuff" || cur === "links");
+  $("mini").classList.toggle("show", visible);
+  $("mini").inert = !visible;
 }
 
 let tt;
@@ -419,7 +410,8 @@ $("copy").onclick = async () => toast(await copy(here) ? "copied " + here : "cou
 const vz = $("viz"), vc = vz.getContext("2d");
 let an = null, fq = null, ac = null, lvl = 0;
 function hookAnalyser() {
-  if (ac || !/^https?:$/.test(location.protocol)) return;
+  if (ac) { if (ac.state === "suspended") ac.resume().catch(() => {}); return; }
+  if (!/^https?:$/.test(location.protocol)) return;
   try {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const src = ac.createMediaElementSource(audio);
@@ -427,7 +419,7 @@ function hookAnalyser() {
     an.fftSize = 256; an.smoothingTimeConstant = .8;
     src.connect(an); an.connect(ac.destination);
     fq = new Uint8Array(an.frequencyBinCount);
-    if (ac.resume) ac.resume();
+    if (ac.resume) ac.resume().catch(() => {});
   } catch (e) { an = null; }
 }
 
@@ -440,12 +432,12 @@ function resize() {
   cv.width = W * dpr; cv.height = H * dpr;
   cv.style.width = W + "px"; cv.style.height = H + "px";
   dc.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = still ? 0 : Math.round(Math.min(86, W * H / 12500));
+  const n = still ? 0 : Math.round(Math.min(115, W * H / 9500));
   flakes = [];
   for (let i = 0; i < n; i++) flakes.push({
-    x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .8,
+    x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6,
     vx: (Math.random() - .5) * .3, vy: Math.random() * .8 + .4,
-    a: Math.random() * .42 + .18, p: Math.random() * 6.28, gold: Math.random() < .13
+    a: Math.random() * .42 + .18, p: Math.random() * 6.28, gold: Math.random() < .09, depth: Math.random()
   });
 }
 resize();
@@ -455,28 +447,33 @@ motion.addEventListener("change", e => {
   if (still) vid.pause(); else kick();
 });
 
-function dust() {
+// Depth-aware snow, with slower and fewer particles in classic mode.
+function dust(dt) {
   dc.clearRect(0, 0, W, H);
   if (still) return;
-  const boost = seasonal ? 1 + lvl * .65 : -.35;
+  const boost = seasonal ? 1 + lvl * .22 : -.24;
   for (const f of flakes) {
-    f.p += .015;
-    f.x += f.vx + Math.sin(f.p) * .35;
-    f.y += f.vy * boost;
+    f.p += .012 * dt;
+    f.x += (f.vx + Math.sin(f.p) * .37) * dt;
+    f.y += f.vy * boost * (.6 + f.depth) * dt;
     if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
     if (f.y < -5) { f.y = H + 5; f.x = Math.random() * W; }
     if (f.x < -5) f.x = W + 5;
     if (f.x > W + 5) f.x = -5;
+    if (!seasonal && f.depth < .42) continue;
     dc.fillStyle = seasonal && f.gold ? "#eac28a" : "#f5f5f3";
-    dc.globalAlpha = f.a * (seasonal ? 1 : .45);
-    dc.beginPath(); dc.arc(f.x, f.y, seasonal ? f.r : f.r * .65, 0, 6.283); dc.fill();
+    dc.globalAlpha = f.a * (seasonal ? .65 + f.depth * .35 : .38);
+    dc.beginPath(); dc.arc(f.x, f.y, seasonal ? f.r * (.65 + f.depth * .55) : f.r * .55, 0, 6.283); dc.fill();
   }
 }
 
+let lastFrame = 0;
 function frame(t) {
   requestAnimationFrame(frame);
   if (document.hidden) return;
-  dust();
+  const dt = Math.min(2, (t - lastFrame) / 16.667 || 1);
+  lastFrame = t;
+  dust(dt);
   const live = an && ac.state == "running";
   if (live) an.getByteFrequencyData(fq);
   let target = 0;
@@ -517,6 +514,7 @@ preload().then(() => {
   useAssets();
   ready = true;
   $("loader").classList.add("gone");
-  if (cur == "r34") { enter.classList.remove("off"); return; }
-  audio.play().then(() => { started = true; reveal(); }).catch(() => enter.classList.remove("off"));
+  // Always require explicit entry, even when autoplay is allowed.
+  enter.classList.remove("off");
+  enter.focus({preventScroll:true});
 });
