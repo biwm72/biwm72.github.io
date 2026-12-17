@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games | Biwm</title>
+<meta name="description" content="Eight little games on Biwm's site.">
+<meta property="og:title" content="Biwm's games">
+<meta property="og:description" content="Eight little games for when you're bored.">
+<meta property="og:image" content="https://biwm.space/pfp.jpg">
+<meta name="theme-color" content="#14154f">
+<link rel="icon" href="pfp.jpg">
+<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="night.css">
+<script src="animations.js"></script>
+</head>
+<body class="games">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <header class="top wrap">
+    <a class="name" href="index.html"><img src="pfp.jpg" alt="" width="40" height="40">Biwm</a>
+    <nav aria-label="Main">
+      <a href="index.html#music">Music</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="index.html#links">Links</a>
+    </nav>
+  </header>
+  <div class="title wrap">
+    <a id="back" href="#all" hidden>Back to all games</a>
+    <h1 id="title" tabindex="-1">Games</h1>
+    <p id="how">Your best scores are saved in this browser.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wrap">
+    <ul id="menu"></ul>
+    <div id="game" hidden>
+      <div id="stage"></div>
+      <div class="side">
+        <dl>
+          <div><dt id="slabel">Score</dt><dd id="score">0</dd></div>
+          <div><dt>Best</dt><dd id="best">None yet</dd></div>
+        </dl>
+        <p id="howto"></p>
+        <div id="extra"></div>
+        <button class="btn" id="again" type="button">Start over</button>
+      </div>
+    </div>
+    <noscript><p>The games need JavaScript turned on.</p></noscript>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Back to the home page</a>
+    <button class="still" type="button">Stop animations</button>
+  </div>
+</footer>
+
+<script src="games.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

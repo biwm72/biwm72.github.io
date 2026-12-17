@@ -1,0 +1,109 @@
+/* Games page. Shared colours and header styles are in style.css */
+.name { gap: 12px }
+.name img { border-radius: 50%; border: 2px solid #fff }
+.title { position: relative; padding-block: 22px 44px }
+.title p { margin-top: 12px; font-size: 19px; line-height: 1.4; max-width: 46ch }
+.title h1 { font-size: clamp(36px, 5vw, 52px) }
+.title h1:focus { outline: 0 }
+#back { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px }
+main section { padding-block: 52px 72px }
+[hidden] { display: none !important }
+
+#menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px }
+#menu a { display: block; text-decoration: none }
+#menu img { width: 100%; border-radius: 8px; margin-bottom: 14px }
+#menu b { display: block; font-size: 20px; font-weight: 500; line-height: 1.3 }
+#menu a:hover b { text-decoration: underline; text-underline-offset: 4px }
+#menu span { display: block; color: var(--soft); font-size: 16px; line-height: 1.45; margin-top: 4px }
+#menu em { display: block; font-style: normal; font-size: 16px; margin-top: 6px }
+
+#game { display: grid; grid-template-columns: clamp(340px, 100svh - 258px, 520px) minmax(0, 1fr); gap: 56px }
+#howto { color: var(--soft); max-width: 42ch }
+@media (min-width: 901px) {                 /* keep the whole board on screen */
+  .in-game #how { display: none }
+  .in-game .title { padding-block: 0 24px }
+  .in-game .title h1 { font-size: 40px }
+  .in-game main section { padding-block: 32px 56px }
+}
+#stage { position: relative; aspect-ratio: 1; width: 100%; border-radius: 8px; overflow: hidden; background: var(--hover); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#stage canvas { display: block; width: 100%; height: 100% }
+#stage button { -webkit-tap-highlight-color: transparent }
+.swipe { touch-action: none }
+.side { display: flex; flex-direction: column; align-items: flex-start; gap: 28px }
+dl { display: flex; gap: 48px; margin: 0 }
+dt { color: var(--soft); font-size: 16px }
+dd { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums }
+#extra:empty { display: none }
+#extra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+#extra p { flex-basis: 100% }
+.pick { min-height: 44px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 6px; background: none; font-size: 16px; font-weight: 500 }
+.pick[aria-pressed=true] { border-color: var(--ink); background: var(--hover) }
+
+/* Message on top of a game */
+.msg { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 20px; text-align: center; background: rgb(20 23 58 / .82); color: #fff }
+.msg b { font-size: 34px; font-weight: 600; line-height: 1.15 }
+.msg .btn { margin-top: 14px; background: #fff; color: #1b1e4b }
+.msg :focus-visible { outline-color: #fff }
+
+/* Reaction, click speed, aim */
+.pad { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; width: 100%; border: 0; padding: 20px; background: var(--sky); color: var(--sky-ink); touch-action: manipulation }
+.pad b { font-size: clamp(34px, 8vw, 52px); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums }
+.pad.wait { background: #e8909a }
+.pad.go { background: #7fcf6b }
+.pad.down { background: #7badec }
+.field { position: absolute; inset: 0; background: var(--sky); touch-action: manipulation }
+.target { position: absolute; width: 15%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle, #e0565f 0 26%, #fff 27% 60%, #e0565f 61%) }
+.field p { position: absolute; inset: auto 0 18px; text-align: center; color: var(--hint, var(--sky-ink)) }
+
+/* Minesweeper */
+.mines { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); gap: 2px; background: #1f2358; padding: 2px; touch-action: manipulation }
+.mines button { display: grid; place-items: center; padding: 0; border: 0; background: #8fbcf5; color: #14173a; font-size: clamp(17px, 4.6vw, 24px); font-weight: 600; line-height: 1 }
+.mines button:hover { background: #a6cafa }
+.mines button.open { background: #fff; cursor: default }
+.mines button.boom { background: #e0565f }
+.mines button:focus-visible { outline: 3px solid #14173a; outline-offset: -4px }
+.mines svg { width: 62%; height: 62% }
+.n1 { color: #2f5fc4 !important } .n2 { color: #2d7a35 !important } .n3 { color: #c4323c !important } .n4 { color: #5b3a9b !important } .n5, .n6, .n7, .n8 { color: #8a4a10 !important }
+
+/* 2048 */
+.grid48 { position: absolute; inset: 0; padding: 2%; background: #1f2358 }
+.grid48 > div { position: relative; width: 100%; height: 100% }
+.cell, .tile { position: absolute; width: 25%; height: 25%; padding: 1.6% }
+.cell::before { content: ""; display: block; height: 100%; border-radius: 6px; background: #343a78 }
+.tile { transition: left .11s, top .11s }
+.tile i { display: grid; place-items: center; height: 100%; border-radius: 6px; font-style: normal; font-weight: 600; font-size: clamp(26px, 7.4vw, 42px); color: #14173a; font-variant-numeric: tabular-nums }
+.tile.new i { animation: pop .14s }
+@keyframes pop { from { scale: .6 } }
+
+/* Memory */
+.cards { position: absolute; inset: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(4, 1fr); gap: 2.4%; padding: 2.4%; background: #7a5bb5 }
+.cards button { display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: #1f2358; touch-action: manipulation }
+.cards button.up { background: #fff }
+.cards button.done { background: #d9f0d3 }
+.cards img { width: 60%; display: none }
+.cards .up img, .cards .done img { display: block }
+.cards :focus-visible { outline-color: #f5e49e }
+
+/* Arrow buttons for snake on touch screens */
+.pad4 { display: grid; grid-template: "l u r" 54px "l d r" 54px / 64px 64px 64px; gap: 6px }
+.pad4 button { display: grid; place-items: center; border: 0; border-radius: 6px; background: var(--btn); touch-action: none }
+.pad4 svg { width: 24px; fill: var(--btn-ink) }
+
+@media (max-width: 900px) {
+  #menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px }
+  #game { grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center }
+  #stage { max-width: 500px; order: 2 }
+  .side { display: contents }
+  #howto { display: none }
+  dl { order: 1; width: 100%; max-width: 500px }
+  dd { font-size: 26px }
+  #extra { order: 3; width: 100%; max-width: 500px; justify-content: center }
+  #extra p { text-align: center }
+  #again { order: 4 }
+}
+@media (max-width: 600px) {
+  .title { padding-block: 8px 28px }
+  .title p { font-size: 17px }
+  main section { padding-block: 24px 48px }
+  #menu b { font-size: 18px }
+}

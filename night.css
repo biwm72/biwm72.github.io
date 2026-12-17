@@ -1,0 +1,333 @@
+/* The look of the site. Loaded after style.css and games.css, which hold the
+   basic layout. Colours and shapes come from the profile picture: the navy coat,
+   the blue lights, the pale hair, and the glowing yellow ovals on the hat. */
+@font-face { font-family: Unbounded; src: url(fonts/unbounded.woff2) format("woff2"); font-weight: 200 900; font-display: swap }
+:root {
+  color-scheme: dark !important;
+  --coat: #14154f;
+  --blue: #3346bd;
+  --hair: #8ab8f7;
+  --pale: #dfe3fc;
+  --glow: #f7eeb5;
+  --sky: #8ab8f7;
+  --sky-ink: #14154f;
+  --bg: #14154f;
+  --ink: #f4f5ff;
+  --soft: #c3cdf8;
+  --line: #4a5dd0;
+  --hover: #272f9c;
+  --navy: transparent;
+  --btn: #f7eeb5;
+  --btn-ink: #14154f;
+  --sweep: 130px;          /* how deep the curves between sections are */
+}
+.wrap { width: min(100% - 80px, 1140px) }
+h1, h2, .name { font-family: Unbounded, Rubik, sans-serif; font-weight: 800; letter-spacing: -.03em }
+h2 { font-size: 52px }
+.btn { min-height: 58px; padding: 8px 36px; border-radius: 50% }
+.btn:hover { opacity: 1; box-shadow: 0 0 0 5px rgb(247 238 181 / .35) }
+
+/* Top */
+.hero { z-index: 6; background: var(--coat); color: var(--ink); padding-bottom: 96px; border-radius: 0 0 0 100% / 0 0 0 var(--sweep) }
+.hero :focus-visible { outline-color: var(--glow) }
+.top { padding-block: 24px }
+.name { font-size: 24px; color: var(--glow) }
+.top nav { gap: 8px }
+.top nav a { min-height: 48px; padding: 0 24px; border-radius: 50%; font-weight: 500 }
+.top nav a:hover { background: var(--hover); text-decoration: none }
+.top nav a[aria-current] { background: var(--glow); color: var(--coat) }
+.intro { grid-template-columns: minmax(0, 1fr) 450px; gap: 40px; padding-block: 14px 30px }
+.intro h1 { font-size: clamp(60px, 7.6vw, 104px); line-height: 1; letter-spacing: -.045em; color: var(--glow) }
+.intro p { margin-top: 26px; font-size: 24px; max-width: none }
+.actions { margin-top: 36px; gap: 16px }
+.hero .btn { background: var(--glow); color: var(--coat) }
+.hero .btn.plain { background: var(--hair) }
+
+/* Profile picture under the hat lights */
+.pfp { order: 2; position: relative; display: block; aspect-ratio: 1 }
+.halo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.lights ellipse { fill: #fbf4c4 }
+.lights .glow { fill: url(#glow) }
+.lights ellipse { --when: calc(.25s + var(--i) * .1s); --chase: calc(1.6s + var(--i) * .2s) }
+.lights ellipse { animation: lit .5s var(--when) backwards, chase 3.2s var(--chase) infinite }
+.lights .glow { animation: glow-on .5s var(--when) backwards, glow 3.2s var(--chase) infinite }
+.halo circle[style] { animation: twinkle 4s var(--d) infinite }
+@keyframes lit { from { fill: #343fae } }
+@keyframes chase { 0%, 55%, 100% { fill: #fbf4c4 } 24% { fill: #6f86e6 } }
+@keyframes glow-on { from { opacity: 0 } }
+@keyframes glow { 0%, 55%, 100% { opacity: 1 } 24% { opacity: .15 } }
+@keyframes twinkle { 50% { opacity: .05 } }
+.me { animation: none; position: absolute; left: 17%; top: 26%; width: 66%; height: auto; border: 0 }
+
+/* Sections overlap along one long curve */
+main > section { position: relative; margin-top: calc(var(--sweep) * -1); padding-block: calc(var(--sweep) + 76px) 100px }
+.lead p, .sub { margin-top: 14px; font-size: 19px }
+#music { z-index: 5; background: var(--blue); border-radius: 0 0 100% 0 / 0 0 var(--sweep) 0; padding-bottom: 120px }
+.split { display: block }
+.lead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px }
+.lead p { margin: 0; max-width: none }
+
+/* Songs are records. The one that is playing spins. */
+.songs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin: 48px 0 0 }
+.songs button { grid-template: auto auto auto / minmax(0, 1fr); gap: 0; justify-items: center; padding: 0; text-align: center; border-radius: 24px }
+.songs button:hover, .songs .on button { background: none }
+.songs img { grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 14px solid var(--coat); margin-bottom: 22px }
+.songs svg { grid-area: 1 / 1; place-self: center; width: 76px; height: 76px; padding: 19px; margin-bottom: 22px; box-shadow: 0 0 0 10px var(--coat); z-index: 1 }
+.songs button:hover svg { background: #fff }
+.songs b { font-size: 23px }
+.songs span { font-size: 18px; color: #d8dffc }
+.songs time { grid-row: 3; color: #d8dffc }
+.songs .on img { border-color: var(--glow); animation: spin 9s linear infinite paused }
+.songs .playing img { animation-play-state: running }
+@keyframes spin { to { transform: rotate(1turn) } }
+
+/* Games and fact */
+#stuff { z-index: 4; padding: 0; background: none }
+.wrap.toys { display: block; width: auto }
+.toys > div { position: relative; padding: calc(var(--sweep) + 76px) max(40px, 50% - 570px) 100px }
+.toys > div:first-child { z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; background: var(--pale); color: var(--coat); border-radius: 0 0 0 100% / 0 0 0 var(--sweep) }
+.toys > div:first-child h2, .sub { grid-column: 1 }
+.sub { color: #3d4590 }
+.toys > div:first-child .btn { grid-column: 2; grid-row: 1 / 3; margin: 0; background: var(--coat); color: #fff }
+.shelf { grid-column: 1 / 3; gap: 40px; margin-block: 48px 30px; width: min(100%, 860px); justify-self: center }
+.shelf a { text-align: center; font-size: 22px }
+.shelf img { border-radius: 50%; margin-bottom: 18px }
+.shelf a:hover, #menu a:hover b { text-decoration: none }
+.shelf a:hover img, #menu a:hover img { animation: blink .28s }
+@keyframes blink { 50% { transform: scaleY(.12) } }
+#stuff .toys > div:first-child :focus-visible { outline-color: var(--coat) }
+.toys > div:last-child { margin-top: calc(var(--sweep) * -1); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; background: var(--glow); color: var(--coat); border-radius: 0 0 100% 0 / 0 0 var(--sweep) 0; padding-bottom: 116px }
+.toys > div:last-child h2 { grid-column: 1 / 3; font-size: 30px }
+#fact { margin: 0; font-size: 34px; font-weight: 500; line-height: 1.3; min-height: 2.6em; align-content: center }
+#another { margin: 0; background: var(--coat); color: #fff }
+#stuff .toys > div:last-child :focus-visible { outline-color: var(--coat) }
+
+/* Links */
+#links { z-index: 3; background: var(--hair); color: var(--coat); padding-bottom: 84px }
+#links .lead p, .places div span { color: #24307e }
+#links :focus-visible { outline-color: var(--coat) }
+.places { margin-top: 40px }
+.places li, .places li:first-child { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 28px; padding-block: 26px; border-top: 2px solid #5f8fdd }
+.places li:last-child { padding-bottom: 0 }
+.places svg { width: 64px; height: 64px; fill: var(--coat) }
+.places div a { font-family: Unbounded, Rubik, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.03em; text-decoration: none }
+.places div a:hover { text-decoration: underline; text-decoration-thickness: 4px }
+.places div span { font-size: 19px }
+.places .btn { min-width: 210px; background: var(--coat); color: #fff }
+
+footer { border: 0; background: var(--coat) }
+footer .wrap { padding-block: 30px }
+
+#player { z-index: 20; background: var(--coat); border-top: 3px solid var(--glow) }
+#player img { border-radius: 50% }
+input[type=range] { accent-color: var(--glow) }
+
+/* Games page */
+.games { --sweep: 90px }
+.games .name img { width: 52px; height: 52px; border: 3px solid var(--glow) }
+.games .hero { padding-bottom: 60px }
+.title { padding-block: 26px 40px }
+.title h1 { font-size: 80px; color: var(--glow) }
+.title p { margin-top: 18px; font-size: 20px; color: var(--soft) }
+.games main {
+  --ink: #14154f; --soft: #3d4590; --line: #a9b5ef; --hover: #c9d1fa; --btn: #14154f; --btn-ink: #fff;
+  background: var(--pale); color: var(--ink); padding: 1px 0; margin-top: calc(var(--sweep) * -1);
+}
+.games main > section { margin-top: 0; padding-block: calc(var(--sweep) + 56px) 80px }
+.games main :focus-visible { outline-color: var(--ink) }
+#menu { gap: 56px 44px }
+#menu a { text-align: center }
+#menu img { border-radius: 50%; height: auto; margin-bottom: 18px }
+#menu b { font-size: 23px }
+#menu em { font-weight: 500 }
+#stage { border-radius: 26px }
+dd { font-family: Unbounded, Rubik, sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -.03em }
+.pick { min-height: 50px; padding: 8px 26px; border-radius: 50% }
+.pad4 button { border-radius: 18px }
+.msg { background: rgb(20 21 79 / .86) }
+.msg b { font-family: Unbounded, Rubik, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -.03em; color: var(--glow) }
+.msg .btn { background: var(--glow); color: var(--coat) }
+.target, .cards button, .tile i, .cell::before { border-radius: 14px }
+.target { border-radius: 50% }
+.in-game { --sweep: 50px }
+.in-game .hero { padding-bottom: 40px }
+.in-game .top { padding-block: 12px }
+.in-game .title { padding-block: 0 8px }
+.in-game .title h1 { font-size: 38px }
+.in-game main > section { padding-block: calc(var(--sweep) + 14px) 50px }
+#game { grid-template-columns: clamp(330px, 100svh - 262px, 540px) minmax(0, 1fr) }
+
+@media (min-width: 901px) { .in-game .title { display: flex; align-items: center; gap: 28px; flex-direction: row-reverse; justify-content: flex-end } }
+@media (max-width: 1100px) {
+  .intro { grid-template-columns: minmax(0, 1fr) 360px }
+  .songs { gap: 32px }
+}
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 56px) }
+  .toys > div { padding-inline: 28px }
+  .intro { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px }
+  .intro h1 { font-size: 56px }
+  .intro p { font-size: 20px }
+  .songs { gap: 24px }
+  .songs img { border-width: 9px }
+  .songs svg { width: 56px; height: 56px; padding: 13px; box-shadow: 0 0 0 7px var(--coat) }
+  #menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 22px }
+  #menu span { font-size: 15px }
+  #game { grid-template-columns: minmax(0, 1fr) }
+  #fact { font-size: 27px }
+}
+@media (max-width: 600px) {
+  :root { --sweep: 56px }
+  .games { --sweep: 40px }
+  .in-game { --sweep: 26px }
+  .wrap { width: calc(100% - 40px) }
+  h2 { font-size: 36px }
+  .btn { min-height: 54px; padding: 8px 26px }
+  .hero { padding-bottom: 46px }
+  .top { padding-block: 12px }
+  .name { font-size: 20px }
+  .top nav { gap: 0; margin-right: -12px }
+  .top nav a { padding: 0 12px; min-height: 44px; font-size: 16px }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 8px 26px }
+  .pfp { order: 0; width: 290px; justify-self: center }
+  .intro h1 { font-size: 54px }
+  .intro p { margin-top: 16px; font-size: 19px }
+  .actions { margin-top: 24px; gap: 10px }
+  .actions .btn { padding-inline: 20px; font-size: 15px }
+  main > section { padding-block: calc(var(--sweep) + 44px) 60px }
+  #music { padding-bottom: 66px }
+  .lead p, .sub { font-size: 17px }
+  .songs { grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 28px 0 0 }
+  .songs button { grid-template: auto auto / 124px minmax(0, 1fr); gap: 0 20px; justify-items: start; text-align: left }
+  .songs img { grid-area: 1 / 1 / 3 / 2; width: 124px; height: 124px; border-width: 7px; margin: 0 }
+  .songs svg { grid-area: 1 / 1 / 3 / 2; width: 46px; height: 46px; padding: 11px; margin: 0; box-shadow: 0 0 0 5px var(--coat) }
+  .songs div { grid-area: 1 / 2; align-self: end }
+  .songs time { grid-area: 2 / 2; align-self: start }
+  .songs b { font-size: 20px }
+  .songs span { font-size: 16px }
+  .toys > div { padding: calc(var(--sweep) + 44px) 20px 56px }
+  .toys > div:first-child { display: flex; align-items: flex-start }
+  .toys > div:first-child .btn { order: 5; width: 100%; margin-bottom: 14px }
+  .shelf { gap: 14px; margin-block: 26px }
+  .shelf a { font-size: 15px }
+  .shelf img { margin-bottom: 12px }
+  .toys > div:last-child { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 70px }
+  .toys > div:last-child h2 { font-size: 24px }
+  #fact { font-size: 24px; min-height: 0 }
+  #links { padding-bottom: 50px }
+  .places { margin-top: 24px }
+  .places li, .places li:first-child { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; padding-block: 20px }
+  .places svg { width: 40px; height: 40px }
+  .places div a { font-size: 21px }
+  .places div span { font-size: 16px }
+  .places .btn { min-width: 0; padding-inline: 20px; font-size: 15px }
+  .games .hero { padding-bottom: 26px }
+  .games .name img { width: 42px; height: 42px }
+  .title { padding-block: 14px 22px }
+  .title h1 { font-size: 50px }
+  .title p { margin-top: 10px; font-size: 17px }
+  .games main > section { padding-block: calc(var(--sweep) + 30px) 50px }
+  #menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 26px }
+  #menu b { font-size: 19px }
+  #stage { border-radius: 18px }
+  dd { font-size: 26px }
+  .in-game .title { padding-block: 0 8px }
+  .in-game .title h1 { font-size: 30px }
+  .in-game main > section { padding-block: calc(var(--sweep) + 10px) 40px }
+}
+
+
+/* ---------- Moving backgrounds (built by motion.js) ---------- */
+.hero > *:not(.bars) { position: relative; z-index: 1 }
+.bars { display: block; position: absolute; inset: 0; width: 100%; height: 100% }
+.pfp { animation: float 7s ease-in-out infinite }
+@keyframes float { 50% { transform: translateY(-12px) } }
+.halo, .me { transition: translate .5s ease-out }
+.halo { translate: calc(var(--px, 0) * -9px) calc(var(--py, 0) * -9px) }
+.me { translate: calc(var(--px, 0) * 5px) calc(var(--py, 0) * 5px) }
+
+#music, .toys > div, #links, .games main { overflow: clip }
+#music > .wrap, .toys > div > *:not(.drift), #links > .wrap, .games main > section { position: relative; z-index: 1 }
+.games main { position: relative }
+.drift { display: block; position: absolute; inset: 0; pointer-events: none }
+.drift i { position: absolute; display: block; border-radius: 50%; left: var(--x); top: var(--y); width: var(--w); height: var(--h) }
+
+/* Music: lights rising like bubbles */
+.drift.rise i { top: 100%; background: #4459d3; animation: rise var(--t) var(--d) linear infinite }
+@keyframes rise { to { transform: translate(var(--s), calc(-1 * var(--far))) rotate(50deg) } }
+/* Games: eyes that look around and blink */
+.drift.eyes i { display: flex; justify-content: space-between; border-radius: 0; animation: look 11s var(--d) ease-in-out infinite }
+.drift.eyes i::before, .drift.eyes i::after { content: ""; width: 36%; border-radius: 50%; background: #c9d1fa; animation: wink 5.5s var(--d) infinite }
+@keyframes look { 0%, 18%, 100% { transform: none } 24%, 44% { transform: translate(26px, 4px) } 50%, 74% { transform: translate(-24px, -6px) } }
+@keyframes wink { 0%, 93%, 100% { transform: none } 96% { transform: scaleY(.06) } }
+/* Random fact: a slow ring of lights */
+.drift.ring { inset: auto; right: -170px; top: 50%; width: 720px; height: 720px; margin-top: -330px; animation: spin 60s linear infinite }
+.drift.ring i { left: 50%; top: 50%; width: 130px; height: 74px; margin: -37px -65px; background: #fffbe0; transform: rotate(var(--a)) translateY(-290px) }
+/* Links: long soft lights passing by */
+.drift.pass i { left: -30%; background: #9cc5fb; animation: pass var(--t) var(--d) linear infinite }
+@keyframes pass { to { transform: translateX(160vw) } }
+
+/* Things arriving as you scroll: records roll in, games open their eyes */
+.anim .songs:not(.in) li, .anim .shelf:not(.in) li { opacity: 0 }
+.anim .songs.in li { animation: roll .9s cubic-bezier(.2, .8, .3, 1) backwards }
+.anim .songs.in li img { animation: unroll .9s cubic-bezier(.2, .8, .3, 1) backwards }
+.anim .songs.in .on img { animation: spin 9s linear infinite paused }
+.anim .songs.in .playing img { animation-play-state: running }
+.anim .shelf.in img, .anim #menu img { animation: wake .7s cubic-bezier(.3, 1.5, .5, 1) backwards }
+.anim .shelf.in a:hover img, .anim #menu a:hover img { animation: blink .28s }
+li:nth-child(2), li:nth-child(2) img { --n: 1 } li:nth-child(3), li:nth-child(3) img { --n: 2 } li:nth-child(4) img { --n: 3 }
+li:nth-child(5) img { --n: 4 } li:nth-child(6) img { --n: 5 } li:nth-child(7) img { --n: 6 } li:nth-child(8) img { --n: 7 }
+.anim .songs.in li, .anim .songs.in li img { animation-delay: calc(var(--n, 0) * .13s) }
+.anim .shelf.in img, .anim #menu img { animation-delay: calc(var(--n, 0) * .08s) }
+.anim .shelf.in a:hover img, .anim #menu a:hover img, .anim .songs.in .on img { animation-delay: 0s }
+@keyframes roll { from { opacity: 0; transform: translateX(-160px) } }
+@keyframes unroll { from { transform: rotate(-220deg) } }
+@keyframes wake { from { transform: scaleY(.03) } }
+
+/* Rings coming off the record that is playing */
+.songs .playing button { position: relative }
+.songs .playing button::before { content: ""; grid-area: 1 / 1; align-self: start; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 5px solid var(--glow); animation: pulse 1.6s ease-out infinite }
+@keyframes pulse { from { opacity: .8 } to { opacity: 0; transform: scale(1.22) } }
+.btn, .top nav a { transition: transform .15s, box-shadow .2s }
+.btn:active { transform: scale(.94, .86) }
+@media (max-width: 600px) {
+  .songs .playing button::before { grid-area: 1 / 1 / 3 / 2; width: 124px }
+  .drift.ring { width: 420px; height: 420px; right: -190px; margin-top: -210px }
+  .drift.ring i { width: 78px; height: 44px; margin: -22px -39px; transform: rotate(var(--a)) translateY(-170px) }
+  .drift.eyes i { scale: .62 }
+  .toys .drift.eyes i:nth-child(1), .toys .drift.eyes i:nth-child(4) { display: none }
+}
+
+/* ---------- Enter screen (see enter.js) ---------- */
+#gate { display: none }
+.gate, .gate body { overflow: hidden }
+.gate #gate, .gate-open #gate { display: grid; place-items: center; position: fixed; inset: 0; z-index: 50 }
+#gate { background: var(--coat) }
+#enter { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; border: 0; background: none; color: var(--ink); cursor: default }
+#enter:enabled { cursor: pointer }
+#enter:focus-visible { outline: 0 }
+#enter svg { width: min(78vw, 460px); overflow: visible }
+.gate-name { margin-top: calc(min(78vw, 460px) * -.34); font: 800 clamp(38px, 11vw, 64px)/1 Unbounded, Rubik, sans-serif; letter-spacing: -.045em; color: var(--glow) }
+.gate-say { display: grid; place-items: center; min-width: 210px; min-height: 62px; margin-top: 40px; padding: 0 34px; border-radius: 50%; font-size: 18px; font-weight: 500; color: var(--soft); transition: background .35s, color .35s }
+#enter:enabled .gate-say { background: var(--glow); color: var(--coat) }
+#enter:enabled:hover .gate-say { box-shadow: 0 0 0 6px rgb(247 238 181 / .35) }
+#enter:focus-visible .gate-say { box-shadow: 0 0 0 6px rgb(247 238 181 / .35) }
+.anim #enter:enabled .gate-say { animation: breathe 2.4s ease-in-out infinite }
+@keyframes breathe { 50% { transform: scale(1.05) } }
+.gate-name, .gate-say { opacity: 0 }
+.lettered .gate-name, .lettered .gate-say { opacity: 1 }
+.bulbs ellipse { fill: #2b3391; transition: fill .3s }
+.bulbs .glow { fill: url(#glow); opacity: 0; transition: opacity .4s }
+.bulbs .on ellipse { fill: #fbf4c4 }
+.bulbs .on .glow { fill: url(#glow); opacity: 1 }
+/* the page waits, so its own animations start when you come in */
+.gate .lights ellipse, .gate .pfp, .gate .songs li, .gate .songs img { animation-play-state: paused !important }
+.gate-open #gate { pointer-events: none }
+/* the screen opens like an eye: a thin oval first, then all the way */
+.gate-open #gate { -webkit-mask-image: radial-gradient(ellipse var(--wide) var(--tall) at 50% 50%, transparent 99%, #000 100%); mask-image: radial-gradient(ellipse var(--wide) var(--tall) at 50% 50%, transparent 99%, #000 100%); animation: open 1s ease-in forwards }
+@property --wide { syntax: "<length>"; inherits: false; initial-value: 1px }
+@property --tall { syntax: "<length>"; inherits: false; initial-value: 1px }
+@keyframes open { 0% { --wide: 1px; --tall: 1px } 35% { --wide: 46vw; --tall: 7vh } 50% { --wide: 50vw; --tall: 12vh } 100% { --wide: 130vw; --tall: 130vh } }
+.gate-open #enter { animation: leave .25s forwards }
+@keyframes leave { to { opacity: 0; transform: scale(1.12) } }
+@media (max-height: 520px) { #enter svg { width: 300px } .gate-name { margin-top: -102px; font-size: 42px } .gate-say { margin-top: 18px } }
