@@ -1,0 +1,89 @@
+/* Duel District. Shared styles are in style.css */
+[hidden] { display: none !important }
+.duel main { padding-inline: var(--gutter) }
+.duel main > section { padding: 0 }
+.lobby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: center; gap: 50px; min-height: min(100svh - 84px - var(--bar), 760px) }
+.duel h1 { font-size: clamp(52px, 9.4vw, 140px) }
+.lead { margin-top: 22px; max-width: 32ch; font-size: clamp(18px, 1.8vw, 24px) }
+.actions { margin-top: 30px }
+#netsay, #wins { margin-top: 14px; min-height: 1.5em; color: var(--soft) }
+#sorry { margin-top: 10px; padding: 18px 26px; border-radius: 26px; background: var(--pink); max-width: 44ch }
+.rival { width: 100%; height: auto; border-radius: 50%; border: clamp(9px, 1.1vw, 16px) solid var(--black) }
+.duel main > .setup { padding-block: 60px 90px }
+.duel h2 { font-size: clamp(28px, 3.4vw, 48px) }
+.maps { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: clamp(14px, 3.4vw, 46px); margin: 30px 0 70px }
+.maps button { display: grid; align-content: start; justify-items: center; padding: 0; border: 0; background: none; text-align: center }
+.maps img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 0 var(--black); transition: box-shadow .25s, transform .5s cubic-bezier(.3, 1.8, .5, 1) }
+.maps button:hover img { transform: scale(1.03) }
+.maps [aria-pressed=true] img { box-shadow: 0 0 0 6px #fff, 0 0 0 14px var(--red) }
+.maps b { margin-top: 26px; font: 800 22px/1.1 var(--head); letter-spacing: -.04em }
+.maps span { margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.35; text-wrap: balance }
+.maps [aria-pressed=true] b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-color: var(--red) }
+.pick { min-height: 54px; padding: 6px 28px; border: 2.5px solid var(--black); border-radius: 50%; background: #fff; color: var(--ink); font-weight: 500 }
+.pick[aria-pressed=true] { background: var(--black); color: #fff }
+.mute[aria-pressed] { background: #fff; color: var(--ink) }
+.picks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px }
+.keys dl { margin-top: 24px; border-top: 2.5px solid var(--black) }
+.keys dl div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; padding: 13px 0; border-bottom: 2.5px solid var(--black) }
+.keys dt { font-weight: 500 } .keys dd { margin: 0 }
+.phone, .touch .pc { display: none } .touch .phone { display: block }
+.tip { margin-top: 24px; max-width: 60ch }
+.options { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 22px }
+.options label, #cards label { display: flex; align-items: center; gap: 14px }
+.duel .speed { width: 170px }
+.options .speed::-webkit-slider-thumb { background: var(--black) } .options .speed::-moz-range-thumb { background: var(--black) }
+
+/* ---------- Playing ---------- */
+.dueling, .dueling body { overflow: hidden; overscroll-behavior: none }
+#arena { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--black); color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; --edge: max(16px, env(safe-area-inset-left)) }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair }
+.hud > * { position: absolute }
+.hud { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums }
+#radar { left: var(--edge); top: 16px; width: 160px; height: 130px; padding: 8px 10px; box-sizing: content-box; border-radius: 26px; background: rgb(22 22 22 / .86) }
+.score { left: 50%; top: 14px; translate: -50% 0; display: grid; grid-template-columns: 62px 84px 62px; align-items: center; text-align: center; height: 64px; padding: 0 14px; border-radius: 50%; background: var(--black) }
+.score b { font: 800 30px/1 var(--head) } .score b:last-child { color: #ff7a66 } .score span { font-size: 19px }
+#menu { z-index: 2; right: var(--edge); top: 16px; display: grid; place-items: center; width: 62px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: var(--black); pointer-events: auto }
+#menu svg { width: 24px; fill: #fff }
+.life, .ammo { bottom: 18px; display: grid; align-items: center; height: 92px; padding: 0 34px; border-radius: 50%; background: var(--black) }
+.life { left: var(--edge); grid-template-columns: auto auto; column-gap: 12px; align-content: center }
+.life b, .ammo b { font: 800 40px/1 var(--head); letter-spacing: -.05em; min-width: 2.1em }
+.life > i { grid-column: 1 / -1; height: 5px; margin-top: 7px; border-radius: 3px; overflow: hidden; background: #55504d } .life i i { display: block; height: 100%; background: #fff; transform-origin: 0 0; transition: transform .2s }
+.life.low b { color: #ff7a66 } .life.low i i { background: #ff7a66 }
+.ammo { right: var(--edge); grid-template-columns: auto auto; column-gap: 12px; align-content: center }
+.ammo b { min-width: 1.5em; text-align: right } .ammo em { font-style: normal; text-align: right; margin-top: 4px } #guns { display: flex; gap: 6px; margin-top: 4px } #guns i { width: 11px; height: 11px; border-radius: 50%; background: #6b6664 } #guns .on { background: #ff6a55 }
+#cross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --gap: 8px; filter: drop-shadow(0 0 1.5px rgb(0 0 0 / .8)) }
+#cross i { position: absolute; width: 3px; height: 10px; margin: -5px -1.5px; border-radius: 2px; background: #fff }
+#cross i:nth-child(1) { transform: translateY(calc(-1 * var(--gap) - 5px)) } #cross i:nth-child(2) { transform: translateY(calc(var(--gap) + 5px)) }
+#cross i:nth-child(3) { transform: translateX(calc(-1 * var(--gap) - 5px)) rotate(90deg) } #cross i:nth-child(4) { transform: translateX(calc(var(--gap) + 5px)) rotate(90deg) }
+#hit { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; translate: -50% -50%; rotate: 45deg; background: linear-gradient(#fff 0 0) 50% 0 / 3px 11px no-repeat, linear-gradient(#fff 0 0) 50% 100% / 3px 11px no-repeat, linear-gradient(#fff 0 0) 0 50% / 11px 3px no-repeat, linear-gradient(#fff 0 0) 100% 50% / 11px 3px no-repeat; filter: drop-shadow(0 0 1px #000) }
+#hit.crit { width: 46px; height: 46px; filter: brightness(.9) sepia(1) saturate(9) hue-rotate(-38deg) drop-shadow(0 0 1px #000) }
+#scope { position: absolute; inset: 0; background: linear-gradient(#161616 0 0) 50% 50% / 2px 100% no-repeat, linear-gradient(#161616 0 0) 50% 50% / 100% 2px no-repeat, radial-gradient(circle at 50% 50%, transparent 0 min(42vh, 42vw), #0c0b0b min(42.4vh, 42.4vw)) }
+#ouch { position: absolute; inset: 50%; width: 0; height: 0; opacity: 0 }
+#ouch::before { content: ""; position: absolute; left: -90px; top: calc(-1 * min(34vh, 34vw)); width: 180px; height: 44px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: radial-gradient(ellipse 50% 100% at 50% 100%, transparent 62%, #e2493a 66%) }
+#banner { position: absolute; left: 50%; top: 20%; translate: -50% 0; display: grid; justify-items: center; gap: 4px; padding: 22px 60px 26px; border-radius: 50%; background: var(--black); pointer-events: none; text-align: center; white-space: nowrap }
+#big { font: 800 clamp(34px, 6vw, 64px)/1 var(--head); letter-spacing: -.045em } #small { font-size: 18px }
+#cards { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; overflow: auto; padding: 16px; background: rgb(22 22 22 / .6) }
+#cards > div { display: grid; justify-items: center; gap: 14px; padding: clamp(24px, 5vh, 46px) clamp(24px, 6vw, 70px); border-radius: 44px; background: #fff; color: var(--ink); text-align: center }
+#cards b { font: 800 clamp(30px, 5vw, 52px)/1.05 var(--head); letter-spacing: -.045em } #cards .btn { min-width: 230px } #cards .speed::-webkit-slider-thumb { background: var(--black) } #cards .speed::-moz-range-thumb { background: var(--black) } #endsay { font-size: 20px }
+
+#touch { display: none } .touch #touch { display: block }
+#touch > * { position: absolute; touch-action: none }
+#swipe { inset: 0 0 0 38% }
+#stick { left: max(22px, env(safe-area-inset-left)); bottom: max(120px, 22vh); width: 128px; height: 128px; border-radius: 50%; background: rgb(22 22 22 / .42); border: 2.5px solid rgb(255 255 255 / .55) }
+#knob { position: absolute; inset: 29%; border-radius: 50%; background: rgb(255 255 255 / .88) }
+#touch button { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(22 22 22 / .78); color: #fff; font-size: 14px; font-weight: 500 }
+#touch button:active { background: var(--red) }
+#touch #t-fire { right: max(24px, env(safe-area-inset-right)); bottom: max(150px, 25vh); width: 92px; height: 92px; background: rgb(161 69 63 / .92); font-size: 18px }
+#touch #t-jump { right: calc(max(24px, env(safe-area-inset-right)) + 102px); bottom: max(124px, 21vh); width: 68px; height: 68px }
+#t-aim, #t-gun, #t-reload { width: 60px; height: 60px }
+#t-aim { right: calc(max(24px, env(safe-area-inset-right)) + 96px); bottom: calc(max(124px, 21vh) + 84px) } #t-gun { right: calc(max(24px, env(safe-area-inset-right)) + 40px); bottom: calc(max(150px, 25vh) + 104px) } #t-reload { right: calc(max(24px, env(safe-area-inset-right)) + 112px); bottom: calc(max(124px, 21vh) + 154px) }
+.touch #radar { width: 104px; height: 84px; padding: 5px 7px; border-radius: 18px } .touch .life, .touch .ammo { height: 62px; padding: 0 24px; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 14px } .touch .life b, .touch .ammo b { font-size: 25px } .touch .score { height: 50px; grid-template-columns: 46px 62px 46px } .touch .score b { font-size: 22px } .touch .score span { font-size: 16px }
+
+@media (max-width: 760px) {
+  .lobby { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 10px !important; min-height: 0 }
+  .rival { justify-self: center; width: min(66vw, 300px) }
+  .maps { margin-bottom: 54px } .maps span { display: none } .maps b { font-size: 17px; margin-top: 20px }
+  .keys dl div { grid-template-columns: 1fr; gap: 2px }
+}
+@media (orientation: portrait) and (max-width: 760px) { .touch .score { left: auto; right: calc(var(--edge) + 66px); translate: none; grid-template-columns: 34px 52px 34px; padding: 0 10px } #banner { top: 24%; padding-inline: 44px } }
+@media (max-height: 460px) { #stick { bottom: 84px } #touch #t-fire { bottom: 92px; width: 84px; height: 84px } #touch #t-jump { bottom: 76px } #t-aim { bottom: 152px } #t-gun { bottom: 186px } #t-reload { bottom: 218px } #cards > div { gap: 8px; padding: 16px 40px } #cards .btn { min-height: 46px } .life, .ammo { height: 70px } #banner { padding: 12px 44px 16px; top: 18% } }
