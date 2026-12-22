@@ -3,9 +3,8 @@
 {
   // Add a song: drop the mp3 and cover next to this file and add a line here.
   const songs = [
-    { title: "My Bloody Valentine", artist: "SSJ Twiin", src: "song.mp3", cover: "cover.jpg", length: "2:18" },
-    { title: "OBSESSIONS", artist: "mangodxwns", src: "obsessions.mp3", cover: "cover-obsessions.jpg", length: "1:35" },
-    { title: "Flow", artist: "Creo", src: "flow.mp3", cover: "cover-flow.jpg", length: "3:26" }
+    { title: "STRANGER", artist: "MXPEX", src: "stranger.mp3", cover: "cover-stranger.jpg", length: "2:54" },
+    { title: "GRAILED (armani west Remix)", artist: "1nonly", src: "grailed.mp3", cover: "cover-grailed.jpg", length: "3:02" }
   ];
   const PLAY = "M8 5v14l11-7z", PAUSE = "M6 5h4v14H6zm8 0h4v14h-4z";
   const bar = document.createElement("div");

@@ -128,14 +128,14 @@ const CatRun = (() => {
 })();
 
 /* ---------- A small cat face for the drawn games ---------- */
-const INK = "#161616";
+const INK = "#0d1d28";
 function kitty(g, x, y, r, lookX = 0, lookY = 0) {
   const lx = Math.max(-1, Math.min(1, lookX)) * r * .12, ly = Math.max(-1, Math.min(1, lookY)) * r * .08;
   g.save(); g.translate(x, y); g.fillStyle = INK; g.strokeStyle = INK; g.lineJoin = "round"; g.lineWidth = r * .14; g.beginPath();
   for (const s of [-1, 1]) { g.moveTo(s * r * .86, -r * .2); g.lineTo(s * r * .82, -r * 1.12); g.lineTo(s * r * .2, -r * .8); g.closePath(); } g.fill(); g.stroke();
   g.beginPath(); g.ellipse(0, 0, r * 1.02, r * .9, 0, 0, 7); g.fill();
   for (const s of [-1, 1]) { g.fillStyle = "#fff"; g.beginPath(); g.ellipse(s * r * .44, -r * .04, r * .28, r * .31, 0, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.ellipse(s * r * .44 + lx, -r * .04 + ly, r * .1, r * .22, 0, 0, 7); g.fill(); }
-  g.fillStyle = "#cdbfbb"; g.beginPath(); g.moveTo(-r * .1, r * .34); g.lineTo(r * .1, r * .34); g.lineTo(0, r * .46); g.fill(); g.restore();
+  g.fillStyle = "#e4cfa4"; g.beginPath(); g.moveTo(-r * .1, r * .34); g.lineTo(r * .1, r * .34); g.lineTo(0, r * .46); g.fill(); g.restore();
 }
 
 /* ---------- Four in a row: finding lines, and how the cat thinks ---------- */
@@ -202,10 +202,10 @@ const games = [
           left += dt;
           while (left > CatRun.STEP - 1e-6 && !cat.dead && !cat.home) {
             const air = !cat.ground; CatRun.step(cat, held); left -= CatRun.STEP;
-            if (air && cat.ground) { squash = 1; puff(3, "#8a8382"); }
+            if (air && cat.ground) { squash = 1; puff(3, "#6295aa"); }
           }
           ui.score(far());
-          if (cat.dead) { crash = .001; puff(16, "#111111"); if (far() > 0) ui.best(far()); }
+          if (cat.dead) { crash = .001; puff(16, "#0d1d28"); if (far() > 0) ui.best(far()); }
           if (cat.home) { done = true; held = false; const r = ui.best(100); ui.score(100); ui.after(500, () => ui.message("Home safe", (r ? "New best! " : "") + (trips === 1 ? "First try, wow" : "It took " + trips + " tries"))); }
         }
       }
@@ -214,9 +214,9 @@ const games = [
 
       /* drawing: x and y in tiles, y goes up */
       const g = draw(), cam = cat.x - AT, X = x => (x - cam) * T, Y = y => S - 92 - (y - camY) * T;
-      g.fillStyle = "#ececec"; g.fillRect(0, 0, S, S);
+      g.fillStyle = "#e3eff5"; g.fillRect(0, 0, S, S);
       g.fillStyle = "#fff"; g.beginPath(); g.arc(250 - cat.x * .12, 62, 24, 0, 7); g.fill();
-      for (const [speed, color, base, seedy] of [[.18, "#d2d2d2", 150, 3], [.4, "#a6a6a6", 108, 8]]) {           // far away houses
+      for (const [speed, color, base, seedy] of [[.18, "#bedae6", 150, 3], [.4, "#8bb1c1", 108, 8]]) {           // far away houses
         g.fillStyle = color;
         const w = 46, shift = cat.x * T * speed;
         for (let i = Math.floor(shift / w); i * w - shift < S; i++) { const r = Math.abs(Math.sin(i * 12.9 + seedy) * 43758.5) % 1, h = base + r * 60 + (camY - 1) * T * speed; g.fillRect(i * w - shift, S - h, w - (r > .5 ? 0 : 7), h); }
@@ -224,18 +224,18 @@ const games = [
       const a = Math.floor(cam), b = Math.min(CatRun.level.length - 1, Math.ceil(cam + 17));
       for (let i = a; i <= b; i++) {
         const c = CatRun.level[Math.max(0, i)]; if (c.top < -9) continue;
-        g.fillStyle = "#2c2b2c"; g.fillRect(X(i), Y(c.top), T + .6, S);
-        g.fillStyle = "#111111"; g.fillRect(X(i), Y(c.top), T + .6, 5);
+        g.fillStyle = "#1e3139"; g.fillRect(X(i), Y(c.top), T + .6, S);
+        g.fillStyle = "#0d1d28"; g.fillRect(X(i), Y(c.top), T + .6, 5);
         if (i % 4 === 1 && Math.abs(Math.sin(i * 7.7)) > .35) { g.fillStyle = "#ffffff"; g.fillRect(X(i) + 5, Y(c.top) + 18, 10, 13); }      // lit windows
-        if (c.it === "h") { g.fillStyle = "#5b5656"; g.fillRect(X(i) + 1, Y(c.top + 1), T - 2, T + 1); g.fillStyle = "#111111"; g.fillRect(X(i) - 1, Y(c.top + 1), T + 2, 5); }
+        if (c.it === "h") { g.fillStyle = "#3e6373"; g.fillRect(X(i) + 1, Y(c.top + 1), T - 2, T + 1); g.fillStyle = "#0d1d28"; g.fillRect(X(i) - 1, Y(c.top + 1), T + 2, 5); }
         if (c.it === "c") {
-          g.fillStyle = "#444444"; g.beginPath(); g.roundRect(X(i) + 4, Y(c.top) - 12, 12, 13, 6); g.fill();
+          g.fillStyle = "#304c58"; g.beginPath(); g.roundRect(X(i) + 4, Y(c.top) - 12, 12, 13, 6); g.fill();
           g.fillStyle = "#ffffff"; g.fillRect(X(i) + 7, Y(c.top) - 8, 2, 6); g.fillRect(X(i) + 11.5, Y(c.top) - 9, 2, 7);
         }
-        if (c.it === "p") { g.fillStyle = "#111111"; g.beginPath(); g.roundRect(X(i) - 2, Y(c.top) - 5, T + 4, 7, 3); g.fill(); g.fillStyle = "#fff"; for (const k of [2, 10]) g.fillRect(X(i) + k, Y(c.top) - 5, 4, 5); }
+        if (c.it === "p") { g.fillStyle = "#0d1d28"; g.beginPath(); g.roundRect(X(i) - 2, Y(c.top) - 5, T + 4, 7, 3); g.fill(); g.fillStyle = "#fff"; for (const k of [2, 10]) g.fillRect(X(i) + k, Y(c.top) - 5, 4, 5); }
       }
       const hx = X(CatRun.END) + 34, hy = Y(CatRun.level[CatRun.END].top);                                         // home: a window with a light on
-      if (hx < S + 90) { g.fillStyle = "#111111"; g.fillRect(hx, hy - 74, 90, 80); g.fillStyle = "#fff"; g.fillRect(hx + 14, hy - 44, 28, 36); g.fillStyle = "#111111"; g.fillRect(hx + 27, hy - 44, 2, 36); }
+      if (hx < S + 90) { g.fillStyle = "#0d1d28"; g.fillRect(hx, hy - 74, 90, 80); g.fillStyle = "#fff"; g.fillRect(hx + 14, hy - 44, 28, 36); g.fillStyle = "#0d1d28"; g.fillRect(hx + 27, hy - 44, 2, 36); }
 
       puffs = puffs.filter(p => p[4] > 0);
       for (const p of puffs) { p[0] += p[2] * dt; p[1] += p[3] * dt; p[3] -= 20 * dt; p[4] -= dt; g.globalAlpha = Math.max(0, p[4] / .6); g.fillStyle = p[5]; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 3, 0, 7); g.fill(); }
@@ -244,7 +244,7 @@ const games = [
       g.save();
       g.translate(X(cat.x + .4), Y(cat.y)); g.rotate(cat.ground ? 0 : Math.max(-.45, Math.min(.45, -cat.vy * .022))); g.scale(1 + squash * .12, 1 - squash * .16);
       const run = going && !done ? time * 17 : 0;
-      g.strokeStyle = g.fillStyle = "#111111"; g.lineCap = g.lineJoin = "round";
+      g.strokeStyle = g.fillStyle = "#0d1d28"; g.lineCap = g.lineJoin = "round";
       g.lineWidth = 3.2;
       for (const [x, ph] of [[-7, 0], [-5, 2.2], [5, 3.4], [7, 5.4]]) { const k = cat.ground ? Math.sin(run + ph) * 5 : (x < 0 ? -6 : 6); g.beginPath(); g.moveTo(x, -8); g.lineTo(x + k * .5, -4); g.lineTo(x + k, -1.5); g.stroke(); }
       g.beginPath(); g.moveTo(-9, -11); g.quadraticCurveTo(-18, -11 - Math.sin(time * 6) * 2, -19, -20 - Math.sin(time * 6) * 3); g.stroke();
@@ -343,7 +343,7 @@ const games = [
       if (!moving) { if (k === "l") return; moving = true; hint.remove(); }
       if (k !== last && k !== back[last] && queue.length < 3) queue.push(k);
     };
-    const hint = el("div", "field"); hint.style.background = "none"; hint.style.setProperty("--hint", "#111111"); hint.style.pointerEvents = "none";
+    const hint = el("div", "field"); hint.style.background = "none"; hint.style.setProperty("--hint", "#0d1d28"); hint.style.pointerEvents = "none";
     hint.append(el("p", "", "Press an arrow key or swipe to start")); stage.append(hint);
     ui.directions(turn);
 
@@ -379,15 +379,15 @@ const games = [
         }
       }
       const g = draw();
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { g.fillStyle = (x + y) % 2 ? "#ebe9e9" : "#e0dddd"; g.fillRect(x, y, 1.02, 1.02); }
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { g.fillStyle = (x + y) % 2 ? "#e1eef3" : "#d0e4ed"; g.fillRect(x, y, 1.02, 1.02); }
       const ring = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-      ring(apple[0] + .5, apple[1] + .55, .4, "#111"); ring(apple[0] + .5, apple[1] + .55, .24, "#fff");
-      g.strokeStyle = "#6b6565"; g.lineWidth = .16; g.lineCap = g.lineJoin = "round";
+      ring(apple[0] + .5, apple[1] + .55, .4, "#0d1d28"); ring(apple[0] + .5, apple[1] + .55, .24, "#fff");
+      g.strokeStyle = "#497487"; g.lineWidth = .16; g.lineCap = g.lineJoin = "round";
       g.beginPath(); g.moveTo(apple[0] + .5, apple[1] + .2); g.lineTo(apple[0] + .64, apple[1] + .02); g.stroke();
-      g.strokeStyle = "#111111"; g.lineWidth = .8;
+      g.strokeStyle = "#0d1d28"; g.lineWidth = .8;
       g.beginPath(); snake.forEach(([x, y], i) => g[i ? "lineTo" : "moveTo"](x + .5, y + .5)); g.stroke();
       const [hx, hy] = snake[0], [dx, dy] = step[queue[0] || dir];
-      g.fillStyle = "#111111";                          // little cat ears
+      g.fillStyle = "#0d1d28";                          // little cat ears
       for (const s of [-1, 1]) { const at = (f, w) => [hx + .5 + dx * f + dy * s * w, hy + .5 + dy * f + dx * s * w]; g.beginPath(); g.moveTo(...at(.2, .06)); g.lineTo(...at(.78, .36)); g.lineTo(...at(.05, .42)); g.fill(); }
       for (const s of [-1, 1]) ring(hx + .5 + dx * .14 + dy * s * .2, hy + .5 + dy * .14 + dx * s * .2, .09, "#fff");
     });
@@ -398,8 +398,8 @@ const games = [
   bestKey: () => "biwm_best_mines" + (store.get("biwm_mines") === "16" ? 16 : 10),
   start(ui) {
     const N = 9, hard = store.get("biwm_mines") === "16", MINES = hard ? 16 : 10;
-    const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111111" d="M8 3l12 5.5L8 14z" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/><path stroke="#111111" stroke-width="2.6" stroke-linecap="round" d="M7 3v18M4 21h7"/></svg>';
-    const MINE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#111111" stroke-width="2.6" stroke-linecap="round" d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/><circle cx="12" cy="12" r="7" fill="#111111"/><circle cx="9.5" cy="9.5" r="1.8" fill="#fff"/></svg>';
+    const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0d1d28" d="M8 3l12 5.5L8 14z" stroke="#0d1d28" stroke-width="1.5" stroke-linejoin="round"/><path stroke="#0d1d28" stroke-width="2.6" stroke-linecap="round" d="M7 3v18M4 21h7"/></svg>';
+    const MINE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#0d1d28" stroke-width="2.6" stroke-linecap="round" d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/><circle cx="12" cy="12" r="7" fill="#0d1d28"/><circle cx="9.5" cy="9.5" r="1.8" fill="#fff"/></svg>';
     const board = el("div", "mines"), cells = [];
     let mines = null, over = false, t0 = 0, open = 0, flagMode = false, touch = false, held = false, hold;
     ui.useBest("biwm_best_mines" + MINES); ui.score(0);
@@ -475,7 +475,7 @@ const games = [
 /* ---------- 2048 ---------- */
 { id: "2048", name: "2048", blurb: "Slide matching numbers together.", how: "Use the arrow keys or swipe to slide every tile. Two matching numbers join into one. Try to reach 2048.", label: "Score", show: plain,
   start(ui) {
-    const COLOR = { 2: "#ffffff", 4: "#ededed", 8: "#d9d9d9", 16: "#c2c2c2", 32: "#a8a8a8", 64: "#8f8f8f", 128: "#5f5f5f", 256: "#4b4b4b", 512: "#383838", 1024: "#222222", 2048: "#ffffff" };
+    const COLOR = { 2: "#ffffff", 4: "#e5f0f5", 8: "#c8e0ea", 16: "#b0c9d4", 32: "#8eb2c2", 64: "#6d9cb1", 128: "#426a7c", 256: "#345462", 512: "#273f49", 1024: "#18262c", 2048: "#ffffff" };
     const wrap = el("div", "grid48"), box = el("div");
     wrap.append(box); stage.append(wrap);
     for (let i = 0; i < 16; i++) { const c = el("div", "cell"); c.style.cssText = `left:${i % 4 * 25}%;top:${Math.floor(i / 4) * 25}%`; box.append(c); }
@@ -547,7 +547,7 @@ const games = [
 /* ---------- Stack ---------- */
 { id: "stack", name: "Stack", blurb: "Drop each block on the one below.", how: "Click, tap or press Space to drop the block. Anything hanging over the edge gets cut off.", label: "Blocks", show: plain,
   start(ui) {
-    const S = 320, H = 26, draw = ui.canvas(S), COLORS = ["#111111", "#8c8c8c", "#3a3a3a", "#c4c4c4", "#5f5f5f", "#e2e2e2"];
+    const S = 320, H = 26, draw = ui.canvas(S), COLORS = ["#0d1d28", "#6a9aaf", "#29414b", "#b2cbd6", "#426a7c", "#d5e7ef"];
     let pile = [{ x: 70, w: 180 }], block, dir = 1, over = false, cam = 0, bits = [], flash = 0;
     const next = () => { const w = pile.at(-1).w; dir = pile.length % 2 ? 1 : -1; block = { x: dir > 0 ? -w * .6 : S - w * .4, w }; };
     next(); ui.score(0);
@@ -580,9 +580,9 @@ const games = [
       cam += (Math.max(0, pile.length - 6) * H - cam) * Math.min(1, dt / 120);
       flash = Math.max(0, flash - dt / 260);
       const g = draw(), y = i => S - (i + 1) * H + cam;
-      const edge = (x, y, w) => { g.lineWidth = 3; g.strokeStyle = "#111"; g.strokeRect(x + 1.5, y + 1.5, Math.max(0, w - 3), H - 2); };
-      g.fillStyle = "#f2f2f2"; g.fillRect(0, 0, S, S);
-      g.fillStyle = "#111111"; g.fillRect(70, y(0), 180, H + .5);
+      const edge = (x, y, w) => { g.lineWidth = 3; g.strokeStyle = "#0d1d28"; g.strokeRect(x + 1.5, y + 1.5, Math.max(0, w - 3), H - 2); };
+      g.fillStyle = "#ecf4f8"; g.fillRect(0, 0, S, S);
+      g.fillStyle = "#0d1d28"; g.fillRect(70, y(0), 180, H + .5);
       for (let i = Math.max(1, pile.length - 14); i < pile.length; i++) { g.fillStyle = COLORS[i % 6]; g.fillRect(pile[i].x, y(i), pile[i].w, H + .5); edge(pile[i].x, y(i), pile[i].w); }
       if (flash && pile.length > 1) { g.globalAlpha = flash * .7; g.fillStyle = "#fff"; g.fillRect(pile.at(-1).x, y(pile.length - 1), pile.at(-1).w, H); g.globalAlpha = 1; }
       if (!over) { g.fillStyle = COLORS[pile.length % 6]; g.fillRect(block.x, y(pile.length), block.w, H); edge(block.x, y(pile.length), block.w); }
@@ -624,9 +624,9 @@ const games = [
         if (cat.y > cam + S + 30) { over = true; ui.after(250, () => ui.message("You fell", (top && ui.best(top) ? "New best! " : "") + "You got up to " + top)); }
       }
       squash = Math.max(0, squash - dt * 5);
-      const g = draw(); g.fillStyle = "#f1efee"; g.fillRect(0, 0, S, S);
-      g.fillStyle = "#e3e0df"; for (let i = 0; i < 4; i++) { const y = ((i * 110 - cam * .35) % 440 + 440) % 440 - 60; g.beginPath(); g.ellipse(i % 2 ? 60 : 262, y, 58, 40, 0, 0, 7); g.fill(); }
-      g.fillStyle = INK; g.strokeStyle = "#cdbfbb"; for (const s of shelves) { g.fillStyle = s.m ? "#8f8986" : INK; g.beginPath(); g.roundRect(s.x, s.y - cam, s.w, 11, 5.5); g.fill(); }
+      const g = draw(); g.fillStyle = "#f8f2e7"; g.fillRect(0, 0, S, S);
+      g.fillStyle = "#f2e6d0"; for (let i = 0; i < 4; i++) { const y = ((i * 110 - cam * .35) % 440 + 440) % 440 - 60; g.beginPath(); g.ellipse(i % 2 ? 60 : 262, y, 58, 40, 0, 0, 7); g.fill(); }
+      g.fillStyle = INK; g.strokeStyle = "#e4cfa4"; for (const s of shelves) { g.fillStyle = s.m ? "#6898ad" : INK; g.beginPath(); g.roundRect(s.x, s.y - cam, s.w, 11, 5.5); g.fill(); }
       g.save(); g.translate(cat.x, cat.y - cam + squash * 3); g.scale(1 + squash * .14, 1 - squash * .16); kitty(g, 0, 0, 15, cat.vx / 300, cat.vy / 500); g.restore();
     });
   } },
@@ -634,7 +634,7 @@ const games = [
 /* ---------- Bricks ---------- */
 { id: "bricks", name: "Bricks", blurb: "Bounce the yarn and break them all.", how: "Move the mouse, slide your finger or use the arrow keys. Click, tap or press Space to launch the yarn. You have three lives.", label: "Bricks", show: plain,
   start(ui) {
-    const S = 320, draw = ui.canvas(S), COLS = 7, ROWS = 5, BW = 40, BH = 16, TOP = 34, TONES = ["#161616", "#5b5553", "#a1453f", "#8f8986", "#cdbfbb"];
+    const S = 320, draw = ui.canvas(S), COLS = 7, ROWS = 5, BW = 40, BH = 16, TOP = 34, TONES = ["#0d1d28", "#3d6171", "#a1453f", "#6898ad", "#e4cfa4"];
     let pad = 160, keys = 0, ball = null, lives = 3, level = 0, broken = 0, bricks = [], over = false, bits = [], flash = 0;
     const W = () => Math.max(46, 70 - level * 5), fast = () => 215 + level * 22;
     const wall = () => { bricks = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (!(level % 3 === 1 && (r + c) % 4 === 3) && !(level % 3 === 2 && c === 3 && r > 0)) bricks.push({ x: 11 + c * (BW + 3), y: TOP + r * (BH + 4), r }); };
@@ -669,7 +669,7 @@ const games = [
           }
         }
       }
-      const g = draw(); g.fillStyle = "#f1efee"; g.fillRect(0, 0, S, S);
+      const g = draw(); g.fillStyle = "#f8f2e7"; g.fillRect(0, 0, S, S);
       for (const b of bricks) { g.fillStyle = TONES[b.r]; g.beginPath(); g.roundRect(b.x, b.y, BW, BH, 8); g.fill(); }
       bits = bits.filter(b => b[4] > 0); for (const b of bits) { b[0] += b[2] * dt; b[1] += b[3] * dt; b[3] += 400 * dt; b[4] -= dt; g.globalAlpha = Math.max(0, b[4] * 2); g.fillStyle = b[5]; g.beginPath(); g.arc(b[0], b[1], 3, 0, 7); g.fill(); } g.globalAlpha = 1;
       const w = W(); g.fillStyle = INK; g.beginPath(); g.roundRect(pad - w / 2, 289 + flash * 2, w, 16, 8); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); g.moveTo(pad - w / 2 + 6, 297); g.quadraticCurveTo(pad - w / 2 - 10, 296, pad - w / 2 - 8, 284); g.stroke(); kitty(g, pad + w / 2 - 6, 294 + flash * 2, 10, ball ? (ball.x - pad) / 90 : 0, -.6);
@@ -699,13 +699,13 @@ const games = [
         if (hit || y > FLOOR - 11) { over = true; v = -200; ui.after(600, () => ui.message("Ouch", (passed && ui.best(passed) ? "New best! " : "") + (passed === 1 ? "You passed 1 post" : `You passed ${passed} posts`))); }
       } else if (over && y < FLOOR - 11) { v += 830 * dt; y = Math.min(FLOOR - 11, y + v * dt); }
       else if (!going) y = 150 + Math.sin(time * 3) * 6;
-      const g = draw(); g.fillStyle = "#e9e6e5"; g.fillRect(0, 0, S, S); g.fillStyle = "#fff";
+      const g = draw(); g.fillStyle = "#f4ebda"; g.fillRect(0, 0, S, S); g.fillStyle = "#fff";
       for (let i = 0; i < 4; i++) { const x = ((i * 120 - slide * .25) % 480 + 480) % 480 - 80; g.beginPath(); g.ellipse(x, 70 + (i * 53 % 110), 44, 19, 0, 0, 7); g.ellipse(x + 24, 60 + (i * 53 % 110), 25, 18, 0, 0, 7); g.fill(); }
       for (const p of posts) for (const [a, b, lip] of [[-20, p.y, p.y - 13], [p.y + p.g, FLOOR, p.y + p.g]]) {              // scratching posts
-        g.fillStyle = "#cdbfbb"; g.fillRect(p.x + 5, a, W - 10, b - a); g.strokeStyle = "#b3a39e"; g.lineWidth = 2; g.beginPath(); for (let q = Math.ceil(a / 9) * 9; q < b; q += 9) { g.moveTo(p.x + 5, q); g.lineTo(p.x + W - 5, q + 4); } g.stroke();
+        g.fillStyle = "#e4cfa4"; g.fillRect(p.x + 5, a, W - 10, b - a); g.strokeStyle = "#d8b879"; g.lineWidth = 2; g.beginPath(); for (let q = Math.ceil(a / 9) * 9; q < b; q += 9) { g.moveTo(p.x + 5, q); g.lineTo(p.x + W - 5, q + 4); } g.stroke();
         g.fillStyle = INK; g.beginPath(); g.roundRect(p.x, lip, W, 13, 6.5); g.fill();
       }
-      g.fillStyle = INK; g.fillRect(0, FLOOR, S, S); g.fillStyle = "#3a3735"; for (let i = 0; i < 9; i++) g.fillRect(((i * 44 - slide) % 396 + 396) % 396 - 44, FLOOR + 10, 22, 5);
+      g.fillStyle = INK; g.fillRect(0, FLOOR, S, S); g.fillStyle = "#273e48"; for (let i = 0; i < 9; i++) g.fillRect(((i * 44 - slide) % 396 + 396) % 396 - 44, FLOOR + 10, 22, 5);
       g.save(); g.translate(X, y); g.rotate(Math.max(-.4, Math.min(.9, v / 480)));
       g.strokeStyle = INK; g.lineWidth = 4.5; g.lineCap = "round"; g.beginPath(); g.moveTo(-18, 7); g.quadraticCurveTo(-30, 9, -31, -2); g.stroke(); g.fillStyle = INK;
       g.beginPath(); g.ellipse(-9, 5, 14, 8, 0, 0, 7); g.fill(); kitty(g, 4, -1, 11.5, .7, v / 500);
@@ -716,8 +716,8 @@ const games = [
 /* ---------- Catch the mice ---------- */
 { id: "mice", name: "Catch the mice", blurb: "Tap the mice before they hide.", how: "You have 30 seconds. Click or tap every mouse that pops up, but leave the sleeping cat alone, that takes 2 points away.", label: "Caught", show: plain,
   start(ui) {
-    const MOUSE = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#8f8986"><circle cx="27" cy="34" r="19"/><circle cx="73" cy="34" r="19"/><path d="M18 100V62a32 34 0 0 1 64 0v38z"/></g><circle cx="27" cy="34" r="10" fill="#cdbfbb"/><circle cx="73" cy="34" r="10" fill="#cdbfbb"/><circle cx="39" cy="58" r="5" fill="#161616"/><circle cx="61" cy="58" r="5" fill="#161616"/><circle cx="50" cy="70" r="5" fill="#a1453f"/></svg>';
-    const CAT = '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#161616" stroke="#161616" stroke-width="6" stroke-linejoin="round" d="M18 60V18l22 16h20l22-16v82H18z"/><path fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" d="M27 58q8 8 16 0M57 58q8 8 16 0"/><path fill="#cdbfbb" d="M45 71h10l-5 6z"/></svg>';
+    const MOUSE = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#6898ad"><circle cx="27" cy="34" r="19"/><circle cx="73" cy="34" r="19"/><path d="M18 100V62a32 34 0 0 1 64 0v38z"/></g><circle cx="27" cy="34" r="10" fill="#e4cfa4"/><circle cx="73" cy="34" r="10" fill="#e4cfa4"/><circle cx="39" cy="58" r="5" fill="#0d1d28"/><circle cx="61" cy="58" r="5" fill="#0d1d28"/><circle cx="50" cy="70" r="5" fill="#a1453f"/></svg>';
+    const CAT = '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#0d1d28" stroke="#0d1d28" stroke-width="6" stroke-linejoin="round" d="M18 60V18l22 16h20l22-16v82H18z"/><path fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" d="M27 58q8 8 16 0M57 58q8 8 16 0"/><path fill="#e4cfa4" d="M45 71h10l-5 6z"/></svg>';
     const yard = el("div", "yard"), holes = []; let caught = 0, ends = 0, over = false, going = false;
     for (let i = 0; i < 9; i++) { const b = el("button", "hole"), inn = el("i"); b.setAttribute("aria-label", "Hole " + (i + 1)); b.append(inn); holes.push({ b, inn, what: "", t: 0 }); yard.append(b); }
     stage.append(yard); const left = el("p", "", "The time starts when you catch the first one"); $("extra").append(left); ui.score(0);

@@ -1,14 +1,15 @@
-/* Biwm, in black and white, with a few long cats. */
+/* Biwm at the sea: a beach at the top, then shallows, open sea and the deep, with a few long black cats. */
 @font-face { font-family: Unbounded; src: url(fonts/unbounded.woff2) format("woff2"); font-weight: 200 900; font-display: swap }
 @font-face { font-family: Rubik; src: url(fonts/rubik.woff2) format("woff2"); font-weight: 300 900; font-display: swap }
 :root {
   color-scheme: light;
-  --black: #161616; --ink: #161616; --soft: #5c5755; --grey: #e6e3e2; --pink: #cdbfbb; --red: #a1453f;
-  --hover: #f1efee; --sky: #e6e3e2; --sky-ink: #161616; --btn: #161616; --btn-ink: #fff; --line: #161616;
+  --black: #0d1d28; --ink: #0d1d28; --soft: #4a6472; --grey: #d6eae8; --pink: #e6d3ac; --red: #c8463d;
+  --foam: #f1f8f7; --sand: #e6d3ac; --shallow: #9fd4cf; --sea: #3d8aa6; --deep: #123b52; --abyss: #0b2638; --wood: #c7a676;
+  --hover: #e3f1ef; --sky: #d6eae8; --sky-ink: #0d1d28; --btn: #0d1d28; --btn-ink: #fff; --line: #0d1d28;
   --bar: 78px; --cat: clamp(78px, 10.4vw, 158px); --head: Unbounded, "Arial Black", sans-serif;
 }
 * { box-sizing: border-box; min-width: 0 }
-html { background: #fff; overflow-x: clip; scroll-behavior: smooth }
+html { background: var(--foam); overflow-x: clip; scroll-behavior: smooth }
 body { --gutter: max(28px, 50vw - 600px); margin: 0; padding-bottom: var(--bar); color: var(--ink); font: 18px/1.5 Rubik, "Segoe UI", system-ui, sans-serif; overflow-x: clip }
 h1, h2, p, ul, dl, dd { margin: 0; padding: 0 }
 ul { list-style: none }
@@ -35,15 +36,30 @@ button { cursor: pointer }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px }
 
 /* Hello. The picture sits on the cat's back. */
-.hello { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 40px; min-height: min(100svh - 84px - var(--bar), 78vw); padding: 0 var(--gutter) 26px }
+.hello { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 40px; min-height: min(100svh - 84px - var(--bar), 78vw); padding: 0 var(--gutter) 26px }
 h1 { font-size: clamp(52px, min(8.6vw, 14svh), 132px); text-wrap: balance; margin-left: -.04em }
 .hello h1 { align-self: end; max-width: 5.6em }
 .about { align-self: center; padding: 14px 0 calc(var(--cat) * .3 + 12px) }
 .about p { font-size: clamp(19px, 1.7vw, 24px) }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px }
 .pfp { grid-area: 1 / 2 / 3 / 3; align-self: end; position: relative; z-index: 1; width: min(33vw, 100svh - 84px - var(--bar) - var(--cat) - 40px, 460px); margin: 0 clamp(70px, 11.5vw, 150px) -8px 0 }
-.pfp { padding: clamp(6px, .75vw, 11px); border-radius: 50%; background: var(--black) }
-.pfp img { width: 100%; height: auto; border: clamp(5px, .6vw, 9px) solid #fff; border-radius: 50%; background: #000 }
+/* The picture sits in a lifebuoy */
+.pfp { padding: clamp(18px, 2.3vw, 34px); border-radius: 50%; background: conic-gradient(from -15deg, var(--red) 0 8.4%, #fff 0 25%, var(--red) 0 33.4%, #fff 0 50%, var(--red) 0 58.4%, #fff 0 75%, var(--red) 0 83.4%, #fff 0); box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--ink) }
+.pfp::after { content: ""; position: absolute; inset: calc(clamp(18px, 2.3vw, 34px) / 2 - 2px); border: 3px dashed rgb(13 29 40 / .35); border-radius: 50%; pointer-events: none }
+.pfp img { width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 50%; background: #000 }
+
+/* The beach the first cat lies on */
+.hello::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--cat) * .7 + 26px); background: var(--sand); border-radius: 50% 50% 0 0 / calc(var(--cat) * .5) calc(var(--cat) * .5) 0 0 }
+.hello > * { position: relative; z-index: 1 }
+
+/* Waves. Each part of the sea starts with two rows of waves that drift sideways. */
+.waves { position: absolute; inset: calc(-1 * clamp(30px, 4vw, 54px)) 0 auto; height: clamp(31px, 4vw, 55px); overflow: hidden; pointer-events: none }
+.waves i { position: absolute; inset: 0 auto 0 0; width: calc(100% + 480px); background: var(--c); -webkit-mask: var(--wave) 0 0 / 240px 100% repeat-x; mask: var(--wave) 0 0 / 240px 100% repeat-x }
+.waves i:first-child { --c: #fff; opacity: .75; translate: -110px -5px }
+.waves { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C40 22 40 6 80 6S120 22 160 22 200 10 240 10V40H0z'/%3E%3C/svg%3E") }
+.anim .waves i { animation: drift 16s linear infinite }
+.anim .waves i:first-child { animation-duration: 23s; animation-direction: reverse }
+@keyframes drift { to { transform: translateX(-240px) } }
 
 /* Cats. The body stretches to any width, the head and tail sit on the ends. Nothing here
    follows the scrolling, so the page stays smooth. */
@@ -73,10 +89,12 @@ h1 { font-size: clamp(52px, min(8.6vw, 14svh), 132px); text-wrap: balance; margi
 .foot.b { right: calc(var(--cat) * .6) }
 .hello .cat { grid-column: 1 / -1; margin: 0 clamp(54px, 9vw, 130px) 0 calc(var(--cat) * .5) }
 
-/* Curved bands of grey and pink, like the first version */
-section:not(.hello) { padding: clamp(80px, 10vw, 140px) var(--gutter) }
-.some { background: var(--grey); border-radius: 0 0 100% 0 / 0 0 clamp(60px, 11vw, 160px) 0; margin-top: 70px; position: static }
-.some::before { content: ""; display: block; height: clamp(50px, 9vw, 130px); margin: calc(-1 * clamp(130px, 19vw, 270px)) calc(-1 * var(--gutter)) clamp(80px, 10vw, 140px); background: var(--grey); border-radius: 100% 0 0 0 / 100% 0 0 0 }
+/* Down into the sea */
+section:not(.hello) { position: relative; padding: clamp(80px, 10vw, 140px) var(--gutter) }
+.home main > section:not(.hello) { --c: var(--bg); background: var(--bg) }
+.some { --bg: var(--shallow) }
+.fact { --bg: var(--sea); color: #fff }
+.links { --bg: var(--deep); color: var(--foam) }
 .line-up { display: flex; align-items: center; justify-content: space-between; gap: 20px }
 .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 46px clamp(16px, 2.4vw, 34px); margin-top: 46px }
 .tiles a { display: grid; justify-items: center; text-align: center; text-decoration: none }
@@ -86,51 +104,80 @@ section:not(.hello) { padding: clamp(80px, 10vw, 140px) var(--gutter) }
 
 .fact { display: grid; justify-items: center; text-align: center }
 .fact h2 { font-size: clamp(24px, 2.6vw, 36px) }
-.standing { height: auto; width: min(100% - var(--cat) * .9, 900px); margin: calc(var(--cat) * .62) 0 calc(var(--cat) * .5) }
+.standing { height: auto; width: min(100% - var(--cat) * .9, 900px); margin: calc(var(--cat) * .62) 0 calc(var(--cat) * 1.05) }
 .standing .cat-body { position: relative; display: grid; place-content: center; min-height: calc(var(--cat) * 1.05); padding: 20px calc(var(--cat) * .7) 20px calc(var(--cat) * 1.35); border-radius: calc(var(--cat) * .5) }
 .standing .cat-tail { bottom: auto; top: calc(var(--cat) * -1.35) }
 .standing .cat-head { left: calc(var(--cat) * -.85); top: calc(var(--cat) * -.45) }
 .leg { top: calc(100% - var(--cat) * .3); width: calc(var(--cat) * .27); height: calc(var(--cat) * .68); border-radius: 0 0 99px 99px }
 .leg.a { left: calc(var(--cat) * .18) } .leg.b { left: calc(var(--cat) * .56) } .leg.c { right: calc(var(--cat) * .56) } .leg.d { right: calc(var(--cat) * .16) }
+.fact .btn { background: var(--foam); color: var(--ink) }
+.fact :focus-visible, .links :focus-visible { outline-color: #fff }
+
+/* The pier the second cat stands on */
+.pier { position: absolute; left: calc(var(--cat) * -1.15); right: calc(var(--cat) * -.75); top: calc(100% + var(--cat) * .36); height: calc(var(--cat) * .17); border-radius: 6px; background: var(--wood); box-shadow: inset 0 calc(var(--cat) * -.05) rgb(0 0 0 / .14) }
+.pier::before, .pier::after { content: ""; position: absolute; top: 100%; left: 12%; width: calc(var(--cat) * .16); height: calc(var(--cat) * .7); background: linear-gradient(#a98a5f, #a98a5f00) }
+.pier::after { left: auto; right: 12% }
 #fact { color: #fff; font-size: clamp(19px, 2.5vw, 34px); font-weight: 500; line-height: 1.28; text-wrap: balance }
 #fact.swap { animation: pop .45s cubic-bezier(.3, 1.7, .5, 1) }
 @keyframes pop { from { transform: scale(.94, .8) } }
 
 #links ul { margin-top: 36px }
-#links li { display: grid; grid-template-columns: 44px auto minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 24px 0; border-top: 2.5px solid var(--black) }
-#links li:last-child { border-bottom: 2.5px solid var(--black) }
-#links svg { width: 42px; height: 42px; fill: var(--black) }
+#links li { display: grid; grid-template-columns: 44px auto minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 24px 0; border-top: 2px solid rgb(241 248 247 / .35) }
+#links li:last-child { border-bottom: 2px solid rgb(241 248 247 / .35) }
+#links svg { width: 42px; height: 42px; fill: var(--foam) }
+#links .btn { background: var(--foam); color: var(--ink) }
+#links span { color: #a9c8d2 }
 #links li > a:not(.btn) { font: 800 clamp(25px, 3.4vw, 46px)/1.1 var(--head); letter-spacing: -.045em; text-decoration: none }
 #links li > a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px }
 
-footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 30px; margin-top: calc(var(--cat) * 1.1); padding: clamp(80px, 9vw, 130px) var(--gutter) 44px; background: var(--black); color: #cfcac8; border-radius: 50% 50% 0 0 / clamp(50px, 7vw, 100px) clamp(50px, 7vw, 100px) 0 0; font-size: 16px }
+/* Bubbles rising in the deep */
+.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.bubbles i { position: absolute; bottom: -30px; left: var(--x); width: var(--s); aspect-ratio: 1; border: 2px solid rgb(241 248 247 / .4); border-radius: 50% }
+.anim .bubbles i { animation: rise var(--t) var(--d) linear infinite }
+@keyframes rise { 0% { transform: translate(0, 0) } 50% { transform: translate(10px, -55vh) } 100% { transform: translate(0, -110vh); opacity: 0 } }
+.links > :not(.bubbles, .waves) { position: relative }
+
+/* The bottom of the sea: a sand dune with a cat looking over it */
+footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 30px; margin-top: calc(var(--cat) * 1.1); padding: clamp(80px, 9vw, 130px) var(--gutter) 44px; background: var(--sand); color: var(--ink); border-radius: 50% 50% 0 0 / clamp(50px, 7vw, 100px) clamp(50px, 7vw, 100px) 0 0; font-size: 16px }
 footer a, .still { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px }
 
+.home footer { margin-top: 0 }
+/* The games pages: the cat lies on the shore and the games sit in the shallows */
+.games main { position: relative; margin-top: calc(var(--cat) * .5); padding-top: 10px; padding-bottom: clamp(110px, 12vw, 170px); background: var(--shallow) }
+.duel main > .setup, .duel main > .keys { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--shallow); --c: var(--shallow) }
+.duel main > .setup { margin-top: 90px }
+.duel main > .keys { padding-bottom: clamp(110px, 12vw, 170px) }
+.games main > .waves { --c: var(--shallow) }
+.games footer, .duel footer { margin-top: 0 }
+.games footer::before, .duel footer::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(50px, 7vw, 100px); background: var(--shallow) }
+footer { margin-bottom: calc(-1 * var(--bar)); padding-bottom: calc(44px + var(--bar)) }
+.home footer .peeking svg { filter: drop-shadow(0 -2.5px 0 rgb(159 212 207 / .6)) }
+.home footer::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(50px, 7vw, 100px); background: var(--deep) }
 .peeking { position: absolute; height: 0 }
 footer .peeking { left: 64%; top: calc(var(--cat) * .06) }
 footer .peeking .cat-head { top: calc(var(--cat) * -.86) }
 
 /* Music bar */
-#player { position: fixed; inset: auto 0 0; z-index: 20; background: var(--black); color: #fff; border-top: 2px solid #3a3837 }
+#player { position: fixed; inset: auto 0 0; z-index: 20; background: var(--abyss); color: #fff; border-top: 2px solid #1d4a63 }
 #player .wrap { display: grid; grid-template-columns: 48px minmax(0, 1.1fr) auto minmax(0, 2fr) auto; gap: 18px; align-items: center; height: 76px; margin-inline: var(--gutter) }
-#player img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; filter: grayscale(.6) }
+#player img { width: 48px; height: 48px; object-fit: cover; border-radius: 50% }
 #player.on img { animation: spin 12s linear infinite }
 @keyframes spin { to { transform: rotate(1turn) } }
 .now b, .now span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35 }
 .now b { font-weight: 500 }
-.now span, .seek, .vol { color: #cfcac8; font-size: 15px }
+.now span, .seek, .vol { color: #a9c8d2; font-size: 15px }
 .ctrl { display: flex; align-items: center }
 .ctrl button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none }
-.ctrl button:hover { background: #383534 }
-#play { width: 60px; background: #fff; color: #161616 }
+.ctrl button:hover { background: #1d4a63 }
+#play { width: 60px; background: #fff; color: var(--ink) }
 #play:hover { background: var(--pink) }
 .ctrl svg { width: 25px; height: 25px; fill: currentColor }
 .seek, .vol { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums }
 .seek input { flex: 1 }
 .vol input { width: 84px }
 input[type=range] { height: 44px; margin: 0; cursor: pointer; background: none; -webkit-appearance: none; appearance: none }
-input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #6b6664 }
-input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #6b6664 }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #4f7286 }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #4f7286 }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: #fff }
 input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff }
 
@@ -140,7 +187,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 /* Enter screen: cat eyes in the dark */
 #gate { display: none }
 .gate, .gate body { overflow: hidden }
-.gate #gate, .gate-open #gate { display: block; position: fixed; inset: 0; z-index: 50; background: var(--black); color: #fff; overflow: hidden }
+.gate #gate, .gate-open #gate { display: block; position: fixed; inset: 0; z-index: 50; background: var(--abyss); color: #fff; overflow: hidden }
 #enter { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; border: 0; background: none; cursor: default }
 #enter:enabled { cursor: pointer }
 #enter:focus-visible { outline: 0 }
@@ -150,8 +197,8 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .anim #enter:enabled .eye { animation: blink 4.6s .8s infinite }
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 96.5% { transform: scaleY(.04) } }
 .gate-name { margin-top: 40px; font: 800 clamp(46px, 8vw, 78px)/1 var(--head); letter-spacing: -.045em }
-.gate-say { display: grid; place-items: center; min-height: 64px; margin-top: 24px; padding: 0 40px; border-radius: 50%; color: #a9a4a2; font-size: 18px; font-weight: 500; transition: background .3s, color .3s, transform .35s cubic-bezier(.3, 1.9, .5, 1) }
-#enter:enabled .gate-say { background: #fff; color: #161616 }
+.gate-say { display: grid; place-items: center; min-height: 64px; margin-top: 24px; padding: 0 40px; border-radius: 50%; color: #9ec3cc; font-size: 18px; font-weight: 500; transition: background .3s, color .3s, transform .35s cubic-bezier(.3, 1.9, .5, 1) }
+#enter:enabled .gate-say { background: #fff; color: var(--ink) }
 #enter:enabled:hover .gate-say, #enter:focus-visible .gate-say { background: var(--pink); transform: scale(1.06, 1.1) }
 .gate-name, .gate-say { opacity: 0 }
 .lettered .gate-name, .lettered .gate-say { opacity: 1 }
@@ -182,6 +229,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
   .actions { gap: 10px; margin-top: 18px }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 26px; margin-top: 34px }
   .home .tiles li:nth-child(5) { display: none }
+  .pier { left: calc(var(--cat) * -.95); right: calc(var(--cat) * -.4) }
   .tiles b { font-size: 18px; margin-top: 12px }
   #links li { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 14px; padding: 18px 0 }
   #links svg { width: 32px; height: 32px; grid-row: 1 / 3 }
