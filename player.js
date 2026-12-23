@@ -4,7 +4,14 @@
   // Add a song: drop the mp3 and cover next to this file and add a line here.
   const songs = [
     { title: "STRANGER", artist: "MXPEX", src: "stranger.mp3", cover: "cover-stranger.jpg", length: "2:54" },
-    { title: "GRAILED (armani west Remix)", artist: "1nonly", src: "grailed.mp3", cover: "cover-grailed.jpg", length: "3:02" }
+    { title: "GRAILED (armani west Remix)", artist: "1nonly", src: "grailed.mp3", cover: "cover-grailed.jpg", length: "3:02" },
+    { title: "Grim Reaper", artist: "PAINLIKESHADOWS", src: "grimreaper.mp3", cover: "cover-grimreaper.jpg", length: "2:05" },
+    { title: "all my time", artist: "Pozle", src: "allmytime.mp3", cover: "cover-allmytime.jpg", length: "1:44" },
+    { title: "DI$ SIDE", artist: "GODHANDUSA", src: "diside.mp3", cover: "cover-diside.jpg", length: "3:08" },
+    { title: "CAMELOT", artist: "1nonly", src: "camelot.mp3", cover: "cover-camelot.jpg", length: "2:46" },
+    { title: "Hanglo", artist: "1nonly", src: "hanglo.mp3", cover: "cover-hanglo.jpg", length: "3:12" },
+    { title: "I tuck glocks not chains", artist: "1nonly", src: "tuckglocks.mp3", cover: "cover-tuckglocks.jpg", length: "2:14" },
+    { title: "Wrath", artist: "Freddie Dredd", src: "wrath.mp3", cover: "cover-wrath.jpg", length: "1:54" }
   ];
   const PLAY = "M8 5v14l11-7z", PAUSE = "M6 5h4v14H6zm8 0h4v14h-4z";
   const bar = document.createElement("div");

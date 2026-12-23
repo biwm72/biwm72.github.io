@@ -16,7 +16,7 @@
 .maps img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 0 var(--black); transition: box-shadow .25s, transform .5s cubic-bezier(.3, 1.8, .5, 1) }
 .maps button:hover img { transform: scale(1.03) }
 .maps [aria-pressed=true] img { box-shadow: 0 0 0 6px #fff, 0 0 0 14px var(--red) }
-.maps b { margin-top: 26px; font: 800 22px/1.1 var(--head); letter-spacing: -.04em }
+.maps b { margin-top: 26px; font: 700 22px/1.1 var(--head); letter-spacing: 0 }
 .maps span { margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.35; text-wrap: balance }
 .maps [aria-pressed=true] b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-color: var(--red) }
 .pick { min-height: 54px; padding: 6px 28px; border: 2.5px solid var(--black); border-radius: 50%; background: #fff; color: var(--ink); font-weight: 500 }
@@ -39,39 +39,39 @@
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair }
 .hud > * { position: absolute }
 .hud { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums }
-#radar { left: var(--edge); top: 16px; width: 160px; height: 130px; padding: 8px 10px; box-sizing: content-box; border-radius: 26px; background: rgb(13 29 40 / .86) }
+#radar { left: var(--edge); top: 16px; width: 160px; height: 130px; padding: 8px 10px; box-sizing: content-box; border-radius: 26px; background: rgb(21 18 26 / .86) }
 .score { left: 50%; top: 14px; translate: -50% 0; display: grid; grid-template-columns: 62px 84px 62px; align-items: center; text-align: center; height: 64px; padding: 0 14px; border-radius: 50%; background: var(--black) }
-.score b { font: 800 30px/1 var(--head) } .score b:last-child { color: #ff7a66 } .score span { font-size: 19px }
+.score b { font: 700 30px/1 var(--head) } .score b:last-child { color: #ff7a66 } .score span { font-size: 19px }
 #menu { z-index: 2; right: var(--edge); top: 16px; display: grid; place-items: center; width: 62px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: var(--black); pointer-events: auto }
 #menu svg { width: 24px; fill: #fff }
 .life, .ammo { bottom: 18px; display: grid; align-items: center; height: 92px; padding: 0 34px; border-radius: 50%; background: var(--black) }
 .life { left: var(--edge); grid-template-columns: auto auto; column-gap: 12px; align-content: center }
-.life b, .ammo b { font: 800 40px/1 var(--head); letter-spacing: -.05em; min-width: 2.1em }
-.life > i { grid-column: 1 / -1; height: 5px; margin-top: 7px; border-radius: 3px; overflow: hidden; background: #395b69 } .life i i { display: block; height: 100%; background: #fff; transform-origin: 0 0; transition: transform .2s }
+.life b, .ammo b { font: 700 40px/1 var(--head); letter-spacing: -.05em; min-width: 2.1em }
+.life > i { grid-column: 1 / -1; height: 5px; margin-top: 7px; border-radius: 3px; overflow: hidden; background: #4f465c } .life i i { display: block; height: 100%; background: #fff; transform-origin: 0 0; transition: transform .2s }
 .life.low b { color: #ff7a66 } .life.low i i { background: #ff7a66 }
 .ammo { right: var(--edge); grid-template-columns: auto auto; column-gap: 12px; align-content: center }
-.ammo b { min-width: 1.5em; text-align: right } .ammo em { font-style: normal; text-align: right; margin-top: 4px } #guns { display: flex; gap: 6px; margin-top: 4px } #guns i { width: 11px; height: 11px; border-radius: 50%; background: #487487 } #guns .on { background: #ff6a55 }
+.ammo b { min-width: 1.5em; text-align: right } .ammo em { font-style: normal; text-align: right; margin-top: 4px } #guns { display: flex; gap: 6px; margin-top: 4px } #guns i { width: 11px; height: 11px; border-radius: 50%; background: #655a75 } #guns .on { background: #ff6a55 }
 #cross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --gap: 8px; filter: drop-shadow(0 0 1.5px rgb(0 0 0 / .8)) }
 #cross i { position: absolute; width: 3px; height: 10px; margin: -5px -1.5px; border-radius: 2px; background: #fff }
 #cross i:nth-child(1) { transform: translateY(calc(-1 * var(--gap) - 5px)) } #cross i:nth-child(2) { transform: translateY(calc(var(--gap) + 5px)) }
 #cross i:nth-child(3) { transform: translateX(calc(-1 * var(--gap) - 5px)) rotate(90deg) } #cross i:nth-child(4) { transform: translateX(calc(var(--gap) + 5px)) rotate(90deg) }
-#hit { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; translate: -50% -50%; rotate: 45deg; background: linear-gradient(#fff 0 0) 50% 0 / 3px 11px no-repeat, linear-gradient(#fff 0 0) 50% 100% / 3px 11px no-repeat, linear-gradient(#fff 0 0) 0 50% / 11px 3px no-repeat, linear-gradient(#fff 0 0) 100% 50% / 11px 3px no-repeat; filter: drop-shadow(0 0 1px #0d1d28) }
-#hit.crit { width: 46px; height: 46px; filter: brightness(.9) sepia(1) saturate(9) hue-rotate(-38deg) drop-shadow(0 0 1px #0d1d28) }
-#scope { position: absolute; inset: 0; background: linear-gradient(#0d1d28 0 0) 50% 50% / 2px 100% no-repeat, linear-gradient(#0d1d28 0 0) 50% 50% / 100% 2px no-repeat, radial-gradient(circle at 50% 50%, transparent 0 min(42vh, 42vw), #0d1d28 min(42.4vh, 42.4vw)) }
+#hit { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; translate: -50% -50%; rotate: 45deg; background: linear-gradient(#fff 0 0) 50% 0 / 3px 11px no-repeat, linear-gradient(#fff 0 0) 50% 100% / 3px 11px no-repeat, linear-gradient(#fff 0 0) 0 50% / 11px 3px no-repeat, linear-gradient(#fff 0 0) 100% 50% / 11px 3px no-repeat; filter: drop-shadow(0 0 1px #1a171e) }
+#hit.crit { width: 46px; height: 46px; filter: brightness(.9) sepia(1) saturate(9) hue-rotate(-38deg) drop-shadow(0 0 1px #1a171e) }
+#scope { position: absolute; inset: 0; background: linear-gradient(#1a171e 0 0) 50% 50% / 2px 100% no-repeat, linear-gradient(#1a171e 0 0) 50% 50% / 100% 2px no-repeat, radial-gradient(circle at 50% 50%, transparent 0 min(42vh, 42vw), #1a171e min(42.4vh, 42.4vw)) }
 #ouch { position: absolute; inset: 50%; width: 0; height: 0; opacity: 0 }
 #ouch::before { content: ""; position: absolute; left: -90px; top: calc(-1 * min(34vh, 34vw)); width: 180px; height: 44px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: radial-gradient(ellipse 50% 100% at 50% 100%, transparent 62%, #e2493a 66%) }
 #banner { position: absolute; left: 50%; top: 20%; translate: -50% 0; display: grid; justify-items: center; gap: 4px; padding: 22px 60px 26px; border-radius: 50%; background: var(--black); pointer-events: none; text-align: center; white-space: nowrap }
-#big { font: 800 clamp(34px, 6vw, 64px)/1 var(--head); letter-spacing: -.045em } #small { font-size: 18px }
-#cards { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; overflow: auto; padding: 16px; background: rgb(13 29 40 / .6) }
+#big { font: 700 clamp(34px, 6vw, 64px)/1 var(--head); letter-spacing: 0 } #small { font-size: 18px }
+#cards { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; overflow: auto; padding: 16px; background: rgb(21 18 26 / .6) }
 #cards > div { display: grid; justify-items: center; gap: 14px; padding: clamp(24px, 5vh, 46px) clamp(24px, 6vw, 70px); border-radius: 44px; background: #fff; color: var(--ink); text-align: center }
-#cards b { font: 800 clamp(30px, 5vw, 52px)/1.05 var(--head); letter-spacing: -.045em } #cards .btn { min-width: 230px } #cards .speed::-webkit-slider-thumb { background: var(--black) } #cards .speed::-moz-range-thumb { background: var(--black) } #endsay { font-size: 20px }
+#cards b { font: 700 clamp(30px, 5vw, 52px)/1.05 var(--head); letter-spacing: 0 } #cards .btn { min-width: 230px } #cards .speed::-webkit-slider-thumb { background: var(--black) } #cards .speed::-moz-range-thumb { background: var(--black) } #endsay { font-size: 20px }
 
 #touch { display: none } .touch #touch { display: block }
 #touch > * { position: absolute; touch-action: none }
 #swipe { inset: 0 0 0 38% }
-#stick { left: max(22px, env(safe-area-inset-left)); bottom: max(120px, 22vh); width: 128px; height: 128px; border-radius: 50%; background: rgb(13 29 40 / .42); border: 2.5px solid rgb(255 255 255 / .55) }
+#stick { left: max(22px, env(safe-area-inset-left)); bottom: max(120px, 22vh); width: 128px; height: 128px; border-radius: 50%; background: rgb(21 18 26 / .42); border: 2.5px solid rgb(255 255 255 / .55) }
 #knob { position: absolute; inset: 29%; border-radius: 50%; background: rgb(255 255 255 / .88) }
-#touch button { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(13 29 40 / .78); color: #fff; font-size: 14px; font-weight: 500 }
+#touch button { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(21 18 26 / .78); color: #fff; font-size: 14px; font-weight: 500 }
 #touch button:active { background: var(--red) }
 #touch #t-fire { right: max(24px, env(safe-area-inset-right)); bottom: max(150px, 25vh); width: 92px; height: 92px; background: rgb(161 69 63 / .92); font-size: 18px }
 #touch #t-jump { right: calc(max(24px, env(safe-area-inset-right)) + 102px); bottom: max(124px, 21vh); width: 68px; height: 68px }

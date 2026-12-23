@@ -8,10 +8,10 @@
 <meta property="og:title" content="Games | Biwm">
 <meta property="og:description" content="Sixteen little games on Biwm's site.">
 <meta property="og:image" content="https://biwm.space/pfp.jpg">
-<meta name="theme-color" content="#f1f8f7">
+<meta name="theme-color" content="#f4f3f6">
 <link rel="icon" href="pfp.jpg">
-<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="games.css">
 <script src="animations.js"></script>
@@ -31,13 +31,11 @@
   <h1 id="title" tabindex="-1">Games</h1>
   <p id="how">Your best scores are saved in this browser.</p>
 </div>
-<div class="cat lying"><svg class="cat-tail" viewBox="0 0 120 240" aria-hidden="true"><path d="M14 214C86 206 92 150 70 108S62 34 102 18"/></svg><div class="cat-body"><i class="paw a"></i><i class="paw b"></i><i class="foot a"></i><i class="foot b"></i></div><button class="cat-head" type="button" aria-label="Pet the cat"><svg viewBox="-170 -135 340 240" aria-hidden="true"><path class="whisk" d="M-84 22L-160 8M-86 36H-162M-82 50L-156 66M84 22L160 8M86 36H162M82 50L156 66"/><g stroke-width="14" stroke-linejoin="round" stroke="#0d1d28"><path d="M-86-20L-82-112L-20-82z"/><path d="M86-20L82-112L20-82z"/></g><path fill="#e4cfa4" d="M-73-52L-70-92L-42-77zM73-52L70-92L42-77z"/><ellipse rx="102" ry="88"/><g class="eyes"><g fill="#fff"><ellipse cx="-44" cy="-4" rx="27" ry="30"/><ellipse cx="44" cy="-4" rx="27" ry="30"/></g><g class="look"><ellipse cx="-44" cy="-4" rx="9" ry="21"/><ellipse cx="44" cy="-4" rx="9" ry="21"/></g></g><path class="happy" d="M-66 6q22-24 44 0M22 6q22-24 44 0"/><path fill="#e4cfa4" d="M-9 34h18l-9 10z"/></svg></button></div>
 
 <main id="main">
-  <div class="waves" aria-hidden="true"><i></i><i></i></div>
   <ul id="menu" class="tiles"></ul>
   <div id="game" hidden>
-    <div class="board"><div class="cat peeking"><button class="cat-head" type="button" aria-label="Pet the cat"><svg viewBox="-170 -135 340 240" aria-hidden="true"><path class="whisk" d="M-84 22L-160 8M-86 36H-162M-82 50L-156 66M84 22L160 8M86 36H162M82 50L156 66"/><g stroke-width="14" stroke-linejoin="round" stroke="#0d1d28"><path d="M-86-20L-82-112L-20-82z"/><path d="M86-20L82-112L20-82z"/></g><path fill="#e4cfa4" d="M-73-52L-70-92L-42-77zM73-52L70-92L42-77z"/><ellipse rx="102" ry="88"/><g class="eyes"><g fill="#fff"><ellipse cx="-44" cy="-4" rx="27" ry="30"/><ellipse cx="44" cy="-4" rx="27" ry="30"/></g><g class="look"><ellipse cx="-44" cy="-4" rx="9" ry="21"/><ellipse cx="44" cy="-4" rx="9" ry="21"/></g></g><path class="happy" d="M-66 6q22-24 44 0M22 6q22-24 44 0"/><path fill="#e4cfa4" d="M-9 34h18l-9 10z"/></svg></button></div><div id="stage"></div></div>
+    <div class="board"><div id="stage"></div></div>
     <div class="side">
       <dl>
         <div><dt id="slabel">Score</dt><dd id="score">0</dd></div>
@@ -46,14 +44,12 @@
       <p id="howto"></p>
       <div id="extra"></div>
       <button class="btn" id="again" type="button">Start over</button>
-      <div class="cat lying napping"><svg class="cat-tail" viewBox="0 0 120 240" aria-hidden="true"><path d="M14 214C86 206 92 150 70 108S62 34 102 18"/></svg><div class="cat-body"><i class="paw a"></i><i class="paw b"></i><i class="foot a"></i><i class="foot b"></i></div><button class="cat-head" type="button" aria-label="Pet the cat"><svg viewBox="-170 -135 340 240" aria-hidden="true"><path class="whisk" d="M-84 22L-160 8M-86 36H-162M-82 50L-156 66M84 22L160 8M86 36H162M82 50L156 66"/><g stroke-width="14" stroke-linejoin="round" stroke="#0d1d28"><path d="M-86-20L-82-112L-20-82z"/><path d="M86-20L82-112L20-82z"/></g><path fill="#e4cfa4" d="M-73-52L-70-92L-42-77zM73-52L70-92L42-77z"/><ellipse rx="102" ry="88"/><g class="eyes"><g fill="#fff"><ellipse cx="-44" cy="-4" rx="27" ry="30"/><ellipse cx="44" cy="-4" rx="27" ry="30"/></g><g class="look"><ellipse cx="-44" cy="-4" rx="9" ry="21"/><ellipse cx="44" cy="-4" rx="9" ry="21"/></g></g><path class="happy" d="M-66 6q22-24 44 0M22 6q22-24 44 0"/><path fill="#e4cfa4" d="M-9 34h18l-9 10z"/></svg></button></div>
     </div>
   </div>
   <noscript><p>The games need JavaScript turned on.</p></noscript>
 </main>
 
 <footer>
-  <div class="cat peeking"><button class="cat-head" type="button" aria-label="Pet the cat"><svg viewBox="-170 -135 340 240" aria-hidden="true"><path class="whisk" d="M-84 22L-160 8M-86 36H-162M-82 50L-156 66M84 22L160 8M86 36H162M82 50L156 66"/><g stroke-width="14" stroke-linejoin="round" stroke="#0d1d28"><path d="M-86-20L-82-112L-20-82z"/><path d="M86-20L82-112L20-82z"/></g><path fill="#e4cfa4" d="M-73-52L-70-92L-42-77zM73-52L70-92L42-77z"/><ellipse rx="102" ry="88"/><g class="eyes"><g fill="#fff"><ellipse cx="-44" cy="-4" rx="27" ry="30"/><ellipse cx="44" cy="-4" rx="27" ry="30"/></g><g class="look"><ellipse cx="-44" cy="-4" rx="9" ry="21"/><ellipse cx="44" cy="-4" rx="9" ry="21"/></g></g><path class="happy" d="M-66 6q22-24 44 0M22 6q22-24 44 0"/><path fill="#e4cfa4" d="M-9 34h18l-9 10z"/></svg></button></div>
   <a href="index.html">Back to the home page</a>
   <button class="still" type="button">Stop animations</button>
 </footer>
@@ -61,6 +57,5 @@
 <script>try { sessionStorage.setItem("biwm_in", "1"); } catch {}</script>
 <script src="player.js"></script>
 <script src="games.js"></script>
-<script src="cat.js"></script>
 </body>
 </html>

@@ -19,46 +19,46 @@ dd { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.2; font-varian
 .pick[aria-pressed=true] { border-color: var(--ink); background: var(--hover) }
 
 /* Message on top of a game */
-.msg { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 20px; text-align: center; background: rgb(13 29 40 / .85); color: #fff }
+.msg { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 20px; text-align: center; background: rgb(21 18 26 / .85); color: #fff }
 .msg b { font-size: 34px; font-weight: 600; line-height: 1.15 }
-.msg .btn { margin-top: 14px; background: #fff; color: #0d1d28 }
+.msg .btn { margin-top: 14px; background: #fff; color: #1a171e }
 .msg :focus-visible { outline-color: #fff }
 
 /* Reaction, click speed, aim */
 .pad { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; width: 100%; border: 0; padding: 20px; background: var(--sky); color: var(--sky-ink); touch-action: manipulation }
 .pad b { font-size: clamp(34px, 8vw, 52px); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums }
-.pad.wait { background: #0d1d28; color: #fff }
+.pad.wait { background: #1a171e; color: #fff }
 .pad.go { background: #fff }
-.pad.down { background: #b2cbd6 }
+.pad.down { background: #c3bccc }
 .field { position: absolute; inset: 0; background: var(--sky); touch-action: manipulation }
-.target { position: absolute; width: 15%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle, #0d1d28 0 26%, #fff 27% 60%, #0d1d28 61%) }
+.target { position: absolute; width: 15%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle, #1a171e 0 26%, #fff 27% 60%, #1a171e 61%) }
 .field p { position: absolute; inset: auto 0 18px; text-align: center; color: var(--hint, var(--sky-ink)) }
 
 /* Minesweeper */
-.mines { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); gap: 2px; background: #0d1d28; padding: 2px; touch-action: manipulation }
-.mines button { display: grid; place-items: center; padding: 0; border: 0; background: #b9cfd9; color: #0d1d28; font-size: clamp(17px, 4.6vw, 24px); font-weight: 600; line-height: 1 }
-.mines button:hover { background: #cfe4ed }
+.mines { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); gap: 2px; background: #1a171e; padding: 2px; touch-action: manipulation }
+.mines button { display: grid; place-items: center; padding: 0; border: 0; background: #c8c2d0; color: #1a171e; font-size: clamp(17px, 4.6vw, 24px); font-weight: 600; line-height: 1 }
+.mines button:hover { background: #ddd9e3 }
 .mines button.open { background: #fff; cursor: default }
-.mines button.boom { background: #9fbecb }
-.mines button:focus-visible { outline: 3px solid #0d1d28; outline-offset: -4px }
+.mines button.boom { background: #b3abbf }
+.mines button:focus-visible { outline: 3px solid #1a171e; outline-offset: -4px }
 .mines svg { width: 62%; height: 62% }
-.n1 { color: #0d1d28 !important } .n2 { color: #0d1d28 !important } .n3 { color: #0d1d28 !important } .n4 { color: #0d1d28 !important } .n5, .n6, .n7, .n8 { color: #0d1d28 !important }
+.n1 { color: #1a171e !important } .n2 { color: #1a171e !important } .n3 { color: #1a171e !important } .n4 { color: #1a171e !important } .n5, .n6, .n7, .n8 { color: #1a171e !important }
 
 /* 2048 */
-.grid48 { position: absolute; inset: 0; padding: 2%; background: #0d1d28 }
+.grid48 { position: absolute; inset: 0; padding: 2%; background: #1a171e }
 .grid48 > div { position: relative; width: 100%; height: 100% }
 .cell, .tile { position: absolute; width: 25%; height: 25%; padding: 1.6% }
-.cell::before { content: ""; display: block; height: 100%; border-radius: 6px; background: #1f3139 }
+.cell::before { content: ""; display: block; height: 100%; border-radius: 6px; background: #2b2632 }
 .tile { transition: left .11s, top .11s }
-.tile i { display: grid; place-items: center; height: 100%; border-radius: 6px; font-style: normal; font-weight: 600; font-size: clamp(26px, 7.4vw, 42px); color: #0d1d28; font-variant-numeric: tabular-nums }
+.tile i { display: grid; place-items: center; height: 100%; border-radius: 6px; font-style: normal; font-weight: 600; font-size: clamp(26px, 7.4vw, 42px); color: #1a171e; font-variant-numeric: tabular-nums }
 .tile.new i { animation: pop .14s }
 @keyframes pop { from { scale: .6 } }
 
 /* Memory */
-.cards { position: absolute; inset: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(4, 1fr); gap: 2.4%; padding: 2.4%; background: #6a9aaf }
-.cards button { display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: radial-gradient(circle, #fff 1.4px, transparent 1.8px) 0 0 / 9px 9px #0d1d28; touch-action: manipulation }
+.cards { position: absolute; inset: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(4, 1fr); gap: 2.4%; padding: 2.4%; background: #8a7e9b }
+.cards button { display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: radial-gradient(circle, #fff 1.4px, transparent 1.8px) 0 0 / 9px 9px #1a171e; touch-action: manipulation }
 .cards button.up { background: #fff }
-.cards button.done { background: #d5e7ef }
+.cards button.done { background: #e1dde7 }
 .cards img { width: 60%; display: none }
 .cards .up img, .cards .done img { display: block }
 .cards :focus-visible { outline-color: #fff }
@@ -92,21 +92,21 @@ dd { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.2; font-varian
 .hole.hit::before { background: var(--red) }
 
 /* Copy cat */
-.four-cats { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 3%; padding: 5% 5% 14%; background: #1e3037 }
-.copy { padding: 0; border: 0; background: none; touch-action: manipulation; --fur: #0d1d28; --eye: #fff }
+.four-cats { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 3%; padding: 5% 5% 14%; background: #2a2530 }
+.copy { padding: 0; border: 0; background: none; touch-action: manipulation; --fur: #1a171e; --eye: #fff }
 .copy svg { width: 100%; height: 100%; transition: transform .16s }
-.copy .fur { fill: var(--fur); stroke: var(--fur) } .copy .awake ellipse { fill: var(--eye) } .copy .awake .slit { fill: var(--fur) } .copy .shut { fill: none; stroke: var(--eye); stroke-width: 9; stroke-linecap: round } .copy .nose { fill: #d4b16a }
-.copy.c1 { --fur: #82aabb } .copy.c2 { --fur: #b24b44 } .copy.c3 { --fur: #f0e3ca; --eye: #0d1d28 } .copy.c3 .slit { fill: #f0e3ca }
+.copy .fur { fill: var(--fur); stroke: var(--fur) } .copy .awake ellipse { fill: var(--eye) } .copy .awake .slit { fill: var(--fur) } .copy .shut { fill: none; stroke: var(--eye); stroke-width: 9; stroke-linecap: round } .copy .nose { fill: #b8a986 }
+.copy.c1 { --fur: #9c92ab } .copy.c2 { --fur: #b24b44 } .copy.c3 { --fur: #e6e1d4; --eye: #1a171e } .copy.c3 .slit { fill: #e6e1d4 }
 .copy .awake { opacity: 0 } .copy.on .awake { opacity: 1 } .copy.on .shut { opacity: 0 } .copy.on svg { transform: scale(1.12) }
 .copy:focus-visible { outline-color: #fff; outline-offset: -4px }
 
 /* Four in a row */
 .rows { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); padding: 7.5% 1.6%; background: var(--black) }
 .rows button { display: grid; grid-template-rows: repeat(6, 1fr); padding: 0; border: 0; border-radius: 99px; background: none; touch-action: manipulation }
-.rows button:hover { background: #243942 }
-.rows i { position: relative; margin: 6.5%; border-radius: 50%; background: #395b69; overflow: hidden }
+.rows button:hover { background: #322c3a }
+.rows i { position: relative; margin: 6.5%; border-radius: 50%; background: #4f465c; overflow: hidden }
 .rows i::before { content: ""; position: absolute; inset: 0; border-radius: 50% }
-.rows .you::before { background: #c4534b } .rows .cat { height: auto } .rows .cat::before { background: radial-gradient(ellipse 12% 30% at 50% 50%, #0d1d28 96%, transparent) #fff }
+.rows .you::before { background: #c4534b } .rows .cat { height: auto } .rows .cat::before { background: radial-gradient(ellipse 12% 30% at 50% 50%, #1a171e 96%, transparent) #fff }
 .anim .rows .you::before, .anim .rows .cat::before { animation: drop .34s cubic-bezier(.5, 0, .8, 1) }
 @keyframes drop { from { transform: translateY(-110%) } }
 .rows .won { box-shadow: 0 0 0 4px #fff }
@@ -122,7 +122,7 @@ dd { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.2; font-varian
 main { padding-inline: var(--gutter); min-height: 50svh }
 #menu { margin-top: 60px; row-gap: 60px }
 #menu b { font-size: 21px }
-#menu span { display: block; margin-top: 4px; font: 400 16px/1.35 Rubik, sans-serif; text-wrap: balance }
+#menu span { display: block; margin-top: 4px; font: 400 16px/1.35 Figtree, sans-serif; text-wrap: balance }
 #menu em { margin-top: 6px; font-style: normal; font-weight: 500; font-size: 16px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px }
 
 /* The big one on top */
@@ -130,7 +130,7 @@ main { padding-inline: var(--gutter); min-height: 50svh }
 #big-game img { width: 100%; height: clamp(300px, 33vw, 440px); object-fit: cover; object-position: 60% 50%; transition: transform .7s cubic-bezier(.2, .8, .3, 1) }
 #big-game:hover img { transform: scale(1.04) }
 #big-game div { position: absolute; left: 10%; top: 50%; translate: 0 -50%; display: grid; justify-items: start; gap: 12px; max-width: 46% }
-#big-game b { font: 800 clamp(34px, 5.6vw, 76px)/.96 var(--head); letter-spacing: -.045em; color: var(--ink) }
+#big-game b { font: 700 clamp(34px, 5.6vw, 76px)/.96 var(--head); letter-spacing: 0; color: var(--ink) }
 #big-game span { font-size: clamp(17px, 1.6vw, 21px); color: var(--ink); font-weight: 500; max-width: 24ch; line-height: 1.35 }
 #big-game i { font-style: normal; margin-top: 8px }
 #big-game:hover .btn { transform: scale(1.06, 1.12) }
@@ -154,20 +154,20 @@ main { padding-inline: var(--gutter); min-height: 50svh }
 #stage { z-index: 1; border: 6px solid var(--black); border-radius: 26px }
 #howto { color: var(--ink); max-width: 40ch }
 .side { gap: 24px; padding-top: 6px }
-dd { font: 800 34px/1.2 var(--head); letter-spacing: -.04em }
+dd { font: 700 34px/1.2 var(--head); letter-spacing: 0 }
 .pick { min-height: 50px; padding: 6px 22px; border: 2.5px solid var(--black); border-radius: 50%; background: #fff }
 .pick:hover { background: var(--hover) }
 .pick[aria-pressed=true] { background: var(--black); color: #fff }
 #extra p:empty { display: none }
 .msg { background: rgb(255 255 255 / .92); color: var(--ink) }
-.msg b, .pad b, .tile i { font-family: var(--head); font-weight: 800; letter-spacing: -.04em }
+.msg b, .pad b, .tile i { font-family: var(--head); font-weight: 800; letter-spacing: 0 }
 .msg b { font-size: 32px }
 .msg .btn { background: var(--black); color: #fff }
 .msg :focus-visible { outline-color: var(--ink) }
 .tile i { border-radius: 50%; font-size: clamp(20px, 5.6vw, 32px) }
 .cell::before { border-radius: 50% }
 .tile i.top { background: var(--red) !important; color: #fff !important }
-.cards button { border-radius: 50%; background: radial-gradient(ellipse 9% 30%, #0d1d28 98%, transparent) , radial-gradient(ellipse 30% 33%, #fff 98%, transparent) #0d1d28 }
+.cards button { border-radius: 50%; background: radial-gradient(ellipse 9% 30%, #1a171e 98%, transparent) , radial-gradient(ellipse 30% 33%, #fff 98%, transparent) #1a171e }
 .cards button.up { background: #fff }
 .cards button.done { background: var(--pink) }
 .pad4 button { border-radius: 50% }
