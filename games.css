@@ -187,3 +187,65 @@ dd { font: 700 34px/1.2 var(--head); letter-spacing: 0 }
   .pick { padding: 6px 15px; font-size: 15px }
   .board .peeking { right: calc(var(--cat) * 1.3) }
 }
+
+/* ==========================================================================
+   Classic looks for the little games: each one looks like the version
+   everyone knows, not like the rest of the site.
+   ========================================================================== */
+.pad b, .tile i, .mines button, .rows, .cards { font-family: Figtree, Arial, sans-serif }
+.pad b, .tile i { font-weight: 800; letter-spacing: 0 }
+
+/* Reaction and click speed: blue, red, green */
+.pad { background: #2b87d1; color: #fff }
+.pad.wait { background: #ce2636; color: #fff }
+.pad.go { background: #4bdb6a; color: #fff }
+.pad.down { background: #2373b3 }
+
+/* Aim trainer: red and white targets */
+.field { background: #e8edf2 }
+.field p { color: var(--hint, #3c4650) }
+.target { background: radial-gradient(circle, #e53935 0 18%, #fff 19% 40%, #e53935 41% 62%, #fff 63% 82%, #e53935 83%); box-shadow: 0 2px 6px rgb(0 0 0 / .25) }
+
+/* Minesweeper: the old grey squares with coloured numbers */
+.mines { gap: 0; padding: 0; background: #7b7b7b }
+.mines button { border: 3px solid; border-color: #fff #7b7b7b #7b7b7b #fff; border-radius: 0; background: #c0c0c0; color: #000; font-weight: 800 }
+.mines button:hover { background: #cbcbcb }
+.mines button.open { border: 1px solid #8a8a8a; background: #bdbdbd }
+.mines button.boom { background: #ff0000 }
+.mines button:focus-visible { outline-color: #000 }
+.n1 { color: #0000ff !important } .n2 { color: #008000 !important } .n3 { color: #ff0000 !important } .n4 { color: #000080 !important } .n5 { color: #800000 !important } .n6 { color: #008080 !important } .n7 { color: #000 !important } .n8 { color: #808080 !important }
+
+/* 2048: beige board, rounded squares */
+.grid48 { background: #bbada0 }
+.cell::before { border-radius: 6px; background: #cdc1b4 }
+.tile i { border-radius: 6px; color: #776e65; font-size: clamp(24px, 6.6vw, 40px) }
+
+/* Memory: blue card backs */
+.cards { background: #1f3f7a }
+.cards button { border-radius: 8px; background: repeating-linear-gradient(45deg, #2f66c9 0 6px, #2a5bb4 6px 12px); box-shadow: inset 0 0 0 3px #fff }
+.cards button.up { background: #fff }
+.cards button.done { background: #dfe8f5; box-shadow: none }
+
+/* Whack-a-mole: grass and dirt holes */
+.yard { background: #6ab04c }
+.hole::before { background: #4e342e; box-shadow: inset 0 6px 0 #3e2723 }
+.hole.hit::before { background: #ffca28 }
+
+/* Simon says: four coloured buttons in a circle */
+.four-cats { gap: 3%; padding: 6%; background: #1d1d1d; border-radius: 50% }
+.copy { border-radius: 100% 0 0 0; background: #00a74a; opacity: .55; transition: opacity .12s, filter .12s }
+.copy.c1 { border-radius: 0 100% 0 0; background: #e3262b }
+.copy.c2 { border-radius: 0 0 0 100%; background: #f6d500 }
+.copy.c3 { border-radius: 0 0 100% 0; background: #1e6fe0 }
+.copy.on { opacity: 1; filter: brightness(1.25) drop-shadow(0 0 10px rgb(255 255 255 / .5)) }
+.copy:focus-visible { outline: 3px solid #fff; outline-offset: -6px }
+.four-cats + .hint.dark { inset: 50% auto auto 50%; translate: -50% -50%; width: 30%; color: #fff; font-size: 15px; line-height: 1.2 }
+#stage:has(.four-cats) { background: #2b2b2b }
+
+/* Four in a row: blue board, red and yellow pieces */
+.rows { background: #1f5fd1 }
+.rows button:hover { background: #2a6de0 }
+.rows i { background: #e8eef7; box-shadow: inset 0 3px 0 rgb(0 0 0 / .2) }
+.rows .you::before { background: #e53935 }
+.rows .cat::before { background: #fdd835 }
+.rows .won { box-shadow: 0 0 0 4px #fff, inset 0 3px 0 rgb(0 0 0 / .2) }
